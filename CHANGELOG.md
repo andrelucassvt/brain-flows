@@ -2,6 +2,71 @@
 
 Todas as mudanças relevantes deste projeto serão registradas aqui.
 
+## 2.4.0 — 2026-09-19
+
+Roteiro completo de `docs/analise-superpowers-2026-09.md` (S1–S26): decisões registradas em vez de paradas, contratos entre fases, revisor com contrato e ferramental de versão — em três grupos, publicados juntos.
+
+### Execução + agentes (grupo 2.2.0 do roteiro)
+
+- **Decisões em vez de paradas (S13):** ambiguidade fora do Design de Origem e das Restrições globais é decidida e registrada como `Decisão: o quê — por quê — custo se estiver errada` sob `## Decisões durante a execução` (no `00-indice.md` em plano multi-parte); parada só para irreversível, segredo sem permissão, efeito fora do repositório, contradição com o design ou plano-chute. Relatório final lista todas exaustivamente; E5/E7 reprovam decisão não registrada. Agentes locais usam o mesmo formato e o `exec` inclui a lista no corpo do PR.
+- **Contrato do revisor (S14):** nova seção em `completion-review.md` — somente-leitura, sem subagentes próprios, sem confiar no relato, sem rerodar a suíte, veredito "⚠️ não verificável pelo diff", achado com `arquivo:linha`, relatório começando pelo veredito, defeito exigido pelo plano ainda é achado. Passo 7 despacha o diff como arquivo fora do repositório (nunca colado) mais Restrições globais como lente, com tripwire contra pré-julgamento.
+- **Re-verificação escopada com teto (S15):** só achados abertos + diff da correção, veredito por achado; em parte delegada corrige o mesmo subagente; duas rodadas, depois adjudica com Decisão registrada.
+- **Retorno do subagente (S16):** evidências no arquivo da parte sob `## Evidências`, resposta ≤ 15 linhas com `CONCLUÍDA | CONCLUÍDA_COM_RESSALVAS | BLOQUEADA | FALTA_CONTEXTO`, sem subagentes próprios, escada de bloqueio e conferência arquivo-a-arquivo contra a tabela Arquitetura/Escopo.
+- **Baseline + BASE (S11):** análise e suíte rodam antes do primeiro checkbox; resultado e `HEAD` curto no cabeçalho; baseline vermelho se relata e pergunta, sem corrigir; commit-base abre o range do passo 7.
+- **Causa antes de correção (S17):** saída inteira, reproduzir, uma mudança por vez; três falhas na mesma tarefa = parar e relatar.
+- **Narração mínima (S18)** e **tabela de racionalizações (S19)** nas Regras gerais.
+- **Encerramento do agente (S20):** base do PR nomeada no corpo, push rejeitado nunca vira `--force`, sem `gh` usa a URL do push, Decisões no corpo do PR.
+- **Guarda de `main` (S12):** pergunta única sobre criar branch, sem criar por conta própria.
+
+### Brainstorming + plano (grupo 2.3.0 do roteiro)
+
+- **Pergunta de viabilidade (S1):** Fase 0 ganha o terceiro resultado — "dá para…?" devolve resposta, não design; código desse caminho é descartável e rotulado. O `brain-agent-loop` devolve resposta sem plano nem PR nesse caminho.
+- **Catraca de uma via (S2):** a classificação só sobe — complexidade descoberta leva ao fluxo completo, nada volta a mecânico; escolha de design na execução é decisão nova, não drift pequeno.
+- **Decomposição antes das perguntas (S3):** subsistemas independentes viram sub-projetos com ciclo próprio; multi-parte é para um design com várias entregas.
+- **Restrições globais (S4/S6):** sétimo campo do Handoff (omitido quando vazio), linha em Design de Origem (curto, completo e `00-indice.md`), copiadas verbatim; passo 0 do `writing-plan`, passo 2 e lente do revisor no `executing-plan` as consomem; dimensão 5 da rubrica passa a citar sete campos.
+- **Perguntas com opções (S5):** clarificação é "uma por vez, de preferência com opções" — custo zero de linhas.
+- **Contratos entre fases (S7):** linha `produz · consome` abaixo do título da fase, só quando houver dependência; P14 (Contrato divergente) na auditoria, que passa a comparar nomes/assinaturas; critério 5 do multi-parte aponta para a mesma linha.
+- **Fase bem dimensionada + nível (S8):** "3–7 passos" vira "menor unidade com verificação própria que vale um checkpoint"; coluna `Delegável` ganha `· nível: mecânico | padrão` (mecânico só para transcrição de contrato fechado com verificação binária); modelo do subagente declarado quando a plataforma permitir.
+- **Teste que prova (S9):** Template B exige quebra nomeada, valor esperado literal, nada de asserção sobre mock e checagem de mutação; P7 lista os sintomas.
+
+### Casa (grupo 2.4.0 do roteiro)
+
+- **Forma segue a falha (S22, S23):** `AGENTS.md` ganha as convenções — proibição + tabela de racionalização para regra pulada sob pressão; recipe positiva para formato de saída; campo obrigatório no template para elemento omitido; condicional sobre predicado observável; cláusula de nuance vira condicional própria; empate vai para o texto mais curto; corte de bytes precisa de destino (rubrica ou tabela), nunca exclusão pura.
+- **Auditoria de proibições:** `brainstorming/SKILL.md` perde as proibições de composição ("não o parafraseie de volta", "Não narre o processo") — B12/B13/B14 na rubrica seguem como reconhecimento na Fase 3. Proibições de política permanecem. Pendente o micro-teste do fraseado (5 amostras com e sem, pedido pequeno, leitura à mão) antes de novos cortes.
+- **Versionamento por script (S25):** novo `bump-brain.sh <versão>` atualiza os sete lugares (cinco `SKILL.md` + dois `plugin.json`) e aborta se divergirem; `package-brain.sh` ganha a mesma conferência e aborta a distribuição. Convenção manual correspondente removida de `AGENTS.md`.
+- **Evals de comportamento (S26):** `submission/evals.json` ganha quatro cenários — ambiguidade fora do Design de Origem → Decisão registrada sem parar (S13); achado corrigido → re-verificação escopada (S15); baseline vermelho → relata e pergunta (S11); pergunta de viabilidade → resposta sem plano (S1).
+- **Não adotados:** hook de SessionStart (S24) — `flow-init` já cobre o roteamento e o custo em bytes não se paga; arquivo de spec separado (S10) — o Design de Origem embutido é o equivalente enxuto.
+- **Versão:** skills e manifestos em 2.4.0.
+
+## 2.3.0 — 2026-09-19
+
+`brainstorming` + `writing-plan`: o Handoff ganha o sétimo campo e o plano passa a carregar contratos entre fases. Handoff e plano mudam juntos para não haver versão com produtor sem consumidor.
+
+- **Pergunta de viabilidade (S1):** Fase 0 ganha o terceiro resultado — "dá para…?" devolve resposta, não design; código desse caminho é descartável e rotulado.
+- **Catraca de uma via (S2):** a classificação só sobe — complexidade descoberta leva ao fluxo completo, nada volta a mecânico; escolha de design na execução é decisão nova, não drift pequeno.
+- **Decomposição antes das perguntas (S3):** subsistemas independentes viram sub-projetos com ciclo próprio; multi-parte é para um design com várias entregas.
+- **Restrições globais (S4/S6):** sétimo campo do Handoff (omitido quando vazio), linha em Design de Origem (curto, completo e `00-indice.md`), copiadas verbatim; passo 0 do `writing-plan`, passo 2 e lente do revisor no `executing-plan` as consomem; dimensão 5 da rubrica passa a citar sete campos.
+- **Perguntas com opções (S5):** clarificação é "uma por vez, de preferência com opções" — custo zero de linhas.
+- **Contratos entre fases (S7):** linha `produz · consome` abaixo do título da fase, só quando houver dependência; P14 (Contrato divergente) na auditoria, que passa a comparar nomes/assinaturas; critério 5 do multi-parte aponta para a mesma linha.
+- **Fase bem dimensionada + nível (S8):** "3–7 passos" vira "menor unidade com verificação própria que vale um checkpoint"; coluna `Delegável` ganha `· nível: mecânico | padrão` (mecânico só para transcrição de contrato fechado com verificação binária); modelo do subagente declarado quando a plataforma permitir.
+- **Teste que prova (S9):** Template B exige quebra nomeada, valor esperado literal, nada de asserção sobre mock e checagem de mutação; P7 lista os sintomas.
+- **Versão:** skills e manifestos em 2.3.0 (etapa intermediária do roteiro; 2.4.0 é a versão publicada).
+
+## 2.2.0 — 2026-09-19
+
+`executing-plan` + agentes: decisões registradas em vez de paradas, revisor com contrato e re-verificação com teto. Maior retorno por byte, tudo no mesmo `SKILL.md` + `completion-review.md` + `multi-part-execution.md`.
+
+- **Decisões em vez de paradas (S13):** ambiguidade fora do Design de Origem e das Restrições globais é decidida e registrada como `Decisão: o quê — por quê — custo se estiver errada` sob `## Decisões durante a execução` (no `00-indice.md` em plano multi-parte); parada só para irreversível, segredo sem permissão, efeito fora do repositório, contradição com o design ou plano-chute. Relatório final lista todas exaustivamente; E5/E7 reprovam decisão não registrada. Agentes locais usam o mesmo formato e o `exec` inclui a lista no corpo do PR.
+- **Contrato do revisor (S14):** nova seção em `completion-review.md` — somente-leitura, sem subagentes próprios, sem confiar no relato, sem rerodar a suíte, veredito "⚠️ não verificável pelo diff", achado com `arquivo:linha`, relatório começando pelo veredito, defeito exigido pelo plano ainda é achado. Passo 7 despacha o diff como arquivo fora do repositório (nunca colado) mais Restrições globais como lente, com tripwire contra pré-julgamento.
+- **Re-verificação escopada com teto (S15):** só achados abertos + diff da correção, veredito por achado; em parte delegada corrige o mesmo subagente; duas rodadas, depois adjudica com Decisão registrada.
+- **Retorno do subagente (S16):** evidências no arquivo da parte sob `## Evidências`, resposta ≤ 15 linhas com `CONCLUÍDA | CONCLUÍDA_COM_RESSALVAS | BLOQUEADA | FALTA_CONTEXTO`, sem subagentes próprios, escada de bloqueio e conferência arquivo-a-arquivo contra a tabela Arquitetura/Escopo.
+- **Baseline + BASE (S11):** análise e suíte rodam antes do primeiro checkbox; resultado e `HEAD` curto no cabeçalho; baseline vermelho se relata e pergunta, sem corrigir; commit-base abre o range do passo 7.
+- **Causa antes de correção (S17):** saída inteira, reproduzir, uma mudança por vez; três falhas na mesma tarefa = parar e relatar.
+- **Narração mínima (S18)** e **tabela de racionalizações (S19)** nas Regras gerais.
+- **Encerramento do agente (S20):** base do PR nomeada no corpo, push rejeitado nunca vira `--force`, sem `gh` usa a URL do push, Decisões no corpo do PR.
+- **Guarda de `main` (S12):** pergunta única sobre criar branch, sem criar por conta própria.
+- **Versão:** skills e manifestos em 2.2.0 (etapa intermediária do roteiro; 2.4.0 é a versão publicada).
+
 ## 2.1.0 — 2026-09-10
 
 Orquestrador magro na execução multi-parte: a thread principal deixa de acumular o contexto das partes delegadas, e o critério de delegação para de reprovar partes que abrem contrato para a parte seguinte.

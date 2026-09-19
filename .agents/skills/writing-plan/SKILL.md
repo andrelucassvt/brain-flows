@@ -3,7 +3,7 @@ name: writing-plan
 description: Gera um plano de implementação estruturado em Markdown e salva em ./docs/plan/. Use quando o usuário pedir para criar, escrever ou gerar um plano ("crie um plano", "escreva um plano", "planeje essa feature", "create a plan", "how should I approach X") ou descrever uma feature, refactor ou implementação de várias etapas que queira planejada antes de codar.
 license: MIT
 metadata:
-  version: "2.1.0"
+  version: "2.4.0"
 ---
 
 # Writing Plan
@@ -37,7 +37,7 @@ Resolvidas a partir do diretório desta skill. Leia cada uma no momento indicado
 
 ### 0. Absorver o Handoff do brainstorming
 
-**Se o `brainstorming` rodou e entregou o bloco Handoff:** use-o como fonte. Copie decisão, alternativas descartadas, tipo de mudança, arquivos-chave e flows para o plano — não reabra decisões já aprovadas nem reclassifique o tipo de mudança.
+**Se o `brainstorming` rodou e entregou o bloco Handoff:** use-o como fonte. Copie decisão, alternativas descartadas, tipo de mudança, arquivos-chave, fluxos e **Restrições globais** para o plano — não reabra decisões já aprovadas nem reclassifique o tipo de mudança.
 
 **Se não houver handoff** (plano pedido direto, ou brainstorming perdido na compactação de contexto): reconstrua uma decisão de design em uma ou duas frases a partir do pedido e do código. Se a mudança tiver decisão de design real e ambígua, prefira sugerir o `brainstorming` antes de planejar, em vez de inventar a decisão silenciosamente.
 
@@ -103,7 +103,7 @@ Esta é a única passada de auto-crítica da skill: escopo inflado e complexidad
 
 **Fases sequenciais e seguras** — cada fase deve poder ser concluída e verificada antes da próxima. Mudanças de tipos/interfaces vêm antes de implementações.
 
-**Tamanho das fases** — 3–7 passos por fase; se ficar grande, divida.
+**Tamanho das fases** — uma fase é a menor unidade com verificação própria que vale um checkpoint: setup, configuração e documentação entram na fase que precisa deles; divida só onde uma fase poderia falhar sozinha.
 
 **Teto de fases por plano** — um plano executável tem no máximo ~6 fases. Escopo maior não vira um monólito de 10+ fases: vira plano multi-parte (passo 2.7), com o detalhe completo distribuído em partes numeradas.
 

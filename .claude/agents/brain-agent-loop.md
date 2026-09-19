@@ -24,7 +24,7 @@ O contrapeso é `isolation: worktree`: o Claude Code cria o worktree antes deste
 
 ## Fluxo de execução
 
-**1. `brainstorming` sem esperar aprovação.** Invoque a skill com o pedido do usuário e percorra normalmente a classificação da mudança, a leitura de flows e a comparação de alternativas. Ao chegar na Fase 4 (Aprovação e handoff), não pergunte nada: escolha a alternativa recomendada, registre em uma frase o motivo e monte o próprio bloco de Handoff como se a aprovação tivesse ocorrido.
+**1. `brainstorming` sem esperar aprovação.** Invoque a skill com o pedido do usuário e percorra normalmente a classificação da mudança, a leitura de flows e a comparação de alternativas. Pedido de viabilidade ("dá para…?", "é possível…?") devolve **resposta**, não PR — sem plano, sem delegar ao `exec`. Ao chegar na Fase 4 (Aprovação e handoff), não pergunte nada: escolha a alternativa recomendada, registre como `Decisão: o quê — por quê — custo se estiver errada` e monte o próprio bloco de Handoff como se a aprovação tivesse ocorrido.
 
 **2. `writing-plan` imediatamente.** Assim que o design estiver decidido, invoque a skill com esse Handoff, na mesma resposta.
 
@@ -34,5 +34,5 @@ O contrapeso é `isolation: worktree`: o Claude Code cria o worktree antes deste
 
 ## Regras gerais
 
-- **Decisão documentada, não perguntada** — toda escolha de design que normalmente iria ao usuário é feita pelo agente e registrada com uma frase de justificativa.
+- **Decisão documentada, não perguntada** — toda escolha de design que normalmente iria ao usuário é feita pelo agente e registrada como `Decisão: o quê — por quê — custo se estiver errada`.
 - **Interrupção a pedido** — se o usuário mandar parar, pare na hora e reporte o caminho e a branch do worktree preservado; não tente sair nem removê-lo por conta própria.

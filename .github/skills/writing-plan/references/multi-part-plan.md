@@ -26,7 +26,7 @@ Ao fatiar, avalie cada parte contra os 5 critérios abaixo. Só marque delegáve
 2. **Arquivos disjuntos** das demais partes ainda pendentes — nenhuma sobreposição de arquivo editado.
 3. **Verificação 100% automatizada** com critério binário (passa/falha), sem julgamento humano na checagem.
 4. **Sem decisão de design em aberto** — a Decisão aprovada no Design de Origem já cobre a parte inteira; nada fica para decidir durante a execução.
-5. **Contrato fechado no arquivo** — se a parte abre um contrato (interface, schema, rota) que uma parte posterior consome, esse contrato está especificado no próprio arquivo da parte, não fica para negociar durante a execução. Como a execução é sequencial, a parte seguinte só começa após o checkpoint.
+5. **Contrato fechado no arquivo** — se a parte abre um contrato (interface, schema, rota) que uma parte posterior consome, esse contrato está especificado no próprio arquivo da parte, na mesma linha de contrato do `plan-template.md` (`produz ... · consome ...`), não fica para negociar durante a execução. Como a execução é sequencial, a parte seguinte só começa após o checkpoint.
 
 Duas regras derivadas:
 
@@ -51,6 +51,7 @@ Duas regras derivadas:
 - **Decisão aprovada:** [opção escolhida em uma frase]
 - **Alternativas descartadas:** [opção + motivo, ou "nenhuma — caminho direto"]
 - **Tipo de mudança:** UI-only | Logic
+- **Restrições globais:** [copiadas verbatim do Handoff, ou "nenhuma"]
 
 ## Partes
 
@@ -59,7 +60,7 @@ Duas regras derivadas:
 | 1 | `01-<parte-um>.md` | [o que funciona ao concluir] | sim/não — [motivo curto] | — | pendente |
 | 2 | `02-<parte-dois>.md` | [o que funciona ao concluir] | sim/não — [motivo curto] | 1 | pendente |
 
-O motivo curto é obrigatório em ambos os casos — força a avaliação explícita dos critérios acima em vez de um `sim`/`não` mecânico.
+O motivo curto é obrigatório em ambos os casos — força a avaliação explícita dos critérios acima em vez de um `sim`/`não` mecânico. Quando `sim`, acrescente o sufixo `· nível: mecânico | padrão` — mecânico só se a parte for transcrição de contrato já fechado com verificação binária; padrão nos demais casos.
 
 ## Riscos e Mitigações (globais)
 

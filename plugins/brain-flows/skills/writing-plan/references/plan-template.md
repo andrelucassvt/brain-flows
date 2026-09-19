@@ -18,6 +18,7 @@ Use para mudanças estimadas em até duas fases. Inclua apenas o cabeçalho, **D
 - **Decisão aprovada:** [decisão]
 - **Alternativas descartadas:** [alternativas e motivos, ou "nenhuma — caminho direto"]
 - **Tipo de mudança:** UI-only | Logic
+- **Restrições globais:** [copiadas verbatim do Handoff, ou "nenhuma"]
 
 ## Fases
 
@@ -61,6 +62,7 @@ Use para mudanças estimadas em até duas fases. Inclua apenas o cabeçalho, **D
 - **Decisão aprovada:** [opção escolhida em uma frase]
 - **Alternativas descartadas:** [opção + motivo, ou "nenhuma — caminho direto"]
 - **Tipo de mudança:** UI-only | Logic
+- **Restrições globais:** [copiadas verbatim do Handoff, ou "nenhuma"]
 
 ## Arquitetura / Escopo
 
@@ -72,7 +74,7 @@ Use para mudanças estimadas em até duas fases. Inclua apenas o cabeçalho, **D
 
 ## Fases
 
-[Template A ou B, conforme o tipo de mudança.]
+[Template A ou B, conforme o tipo de mudança. Quando uma fase produz o que outra consome, declare logo abaixo do título da fase: `> **Contrato:** produz `Símbolo(assinatura)` · consome `Símbolo` da Fase N`.]
 
 ## Critérios de Sucesso
 
@@ -126,12 +128,14 @@ A fase de teste de componente entra **somente** quando a stack tem teste headles
 ### Fase 1 — Testes (contrato antes da implementação)
 
 > Os testes vão falhar inicialmente — isso é intencional.
+> Cada teste nomeia a quebra que pega (ramo errado, efeito ausente, limite); valor esperado é literal ou fixture conferida à mão — nunca calculado pelo código sob teste; asserção sobre o mock não conta como teste; constante ou texto exato só se o comportamento depender deles.
 
 - [ ] Criar `<caminho>/test/<arquivo>.test.<ext>`
 - [ ] Testar caso de sucesso: [descrição]
 - [ ] Testar caso de erro/falha: [descrição]
 - [ ] Testar estado de loading (quando aplicável)
 - [ ] Verificação: testes compilam e falham pelos motivos certos (não por erro de sintaxe)
+- [ ] Verificação: mutação mental do código (constante errada, ramo trocado, retorno vazio) — pelo menos um teste falha para cada uma
 
 ### Fase 2 — Implementação (fazer os testes passarem)
 

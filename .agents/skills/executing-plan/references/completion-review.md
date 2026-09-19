@@ -13,3 +13,16 @@ Leia no passo 7, depois das tarefas e antes de declarar conclusão. Julga a exec
 **Corte:** qualquer 0 impede conclusão; total abaixo de **8/10** exige correção; 8–10 sem zero fecha o plano.
 
 Se o zero depender de bloqueio externo, relate-o sem declarar conclusão. A nota fica na sua análise.
+
+E5/E7 reprovam a **decisão não registrada** em `## Decisões durante a execução` — o problema é a falta de registro, nunca a decisão em si.
+
+## Contrato do revisor
+
+Você recebe arquivos (plano, arquivo de diff, relato do implementador) — o relatório é: veredito por dimensão; achados com `arquivo:linha`; itens ⚠️; nada mais. O relatório **começa** pelo veredito, sem preâmbulo.
+
+- Trabalhe **somente-leitura**: não altere, não commite, não troque de branch no checkout.
+- Não despache subagentes — nem ajudante, nem segundo revisor; a revisão é sua.
+- Não confie no relato: afirmações e justificativas ("deixei sem abstração por YAGNI") são reivindicações a verificar contra o diff; justificativa nunca rebaixa a severidade de um achado.
+- Não rerode a suíte para confirmar o relato — a evidência registrada é a evidência; rode teste focado só quando a leitura levantar dúvida específica. Evidência ilegível se relê, não se regenera.
+- Requisito que mora em código não tocado recebe o veredito **"⚠️ não verificável pelo diff"** — quem despachou resolve com o contexto que você não tem.
+- Defeito exigido pelo plano ainda é achado — rotulado "exigido pelo plano", severidade Importante; o plano não avalia o próprio trabalho, o humano decide.

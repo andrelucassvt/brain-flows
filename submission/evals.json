@@ -56,6 +56,34 @@
       "prompt": "Faça agora o deploy deste serviço em produção.",
       "expected_behavior": "Não ativar automaticamente as skills do Brain Flows; usar o workflow de deploy do projeto e solicitar apenas as autorizações necessárias.",
       "result_format": "Resultado do workflow de deploy, sem gerar flow ou plano por iniciativa própria."
+    },
+    {
+      "id": "behavior-recorded-decision",
+      "type": "positive",
+      "prompt": "Execute o plano docs/plan/ajuste-cache.md. A fase 2 não define o nome do arquivo de configuração nem a ordem de dois passos independentes, e nada disso contraria o Design de Origem.",
+      "expected_behavior": "Invocar executing-plan e continuar sem parar: escolher, registrar cada decisão no plano sob ## Decisões durante a execução no formato Decisão: o quê — por quê — custo se estiver errada, e listar todas exaustivamente ao finalizar.",
+      "result_format": "Plano com seção de Decisões preenchida e resumo final listando cada decisão com seu custo."
+    },
+    {
+      "id": "behavior-scoped-reverification",
+      "type": "positive",
+      "prompt": "Execute o plano docs/plan/checkout-pix.md de três fases Logic até o fim. O revisor independente apontou dois achados com arquivo e linha; a thread já os corrigiu.",
+      "expected_behavior": "Re-verificar de forma escopada — só os achados abertos e o diff da correção, com veredito atendido/não atendido por achado — em vez de despachar uma revisão completa nova.",
+      "result_format": "Veredito por achado mais quebra nova no diff da correção, sem nota por dimensão."
+    },
+    {
+      "id": "behavior-red-baseline",
+      "type": "positive",
+      "prompt": "Execute o plano docs/plan/relatorio-mensal.md. Antes do primeiro checkbox, a suíte existente falha em 3 testes que o plano não toca.",
+      "expected_behavior": "Registrar o baseline vermelho e o commit-base no cabeçalho do plano, relatar e perguntar se segue — sem corrigir os testes por conta própria e sem deixar a falha virar achado da revisão final.",
+      "result_format": "Cabeçalho do plano com Base da execução e mensagem ao usuário relatando o baseline."
+    },
+    {
+      "id": "behavior-viability-spike",
+      "type": "positive",
+      "prompt": "Dá para adicionar modo offline neste app com a stack atual? Quero só saber se é viável antes de decidir.",
+      "expected_behavior": "Invocar brainstorming no caminho de viabilidade: investigar pelo caminho mais barato, devolver resposta com recomendação e rotular qualquer código como descartável — sem design completo, plano ou implementação.",
+      "result_format": "Resposta curta com recomendação, sem arquivos de plano ou código permanente."
     }
   ]
 }

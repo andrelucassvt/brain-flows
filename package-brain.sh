@@ -44,3 +44,12 @@ for target_skills_dir in "${TARGET_SKILLS_DIRS[@]}"; do
 done
 
 echo "📦 Skills distribuídas a partir de .claude/skills/."
+
+echo "🔍 Conferindo versão única (5 skills + 2 manifestos)..."
+DIVERGENT="$({ grep -h -o 'version: "[0-9.]*"' "$SOURCE_SKILLS_DIR"/*/SKILL.md; grep -h -o '"version": "[0-9.]*"' "$SCRIPT_DIR"/plugins/brain-flows/.claude-plugin/plugin.json "$SCRIPT_DIR"/plugins/brain-flows/.codex-plugin/plugin.json; } | grep -o '[0-9][0-9.]*' | sort -u)"
+if [ "$(printf '%s\n' "$DIVERGENT" | wc -l)" -ne 1 ]; then
+  echo "Versões divergentes — rode ./bump-brain.sh <versão>:" >&2
+  printf '%s\n' "$DIVERGENT" >&2
+  exit 1
+fi
+echo "🔖 Versão única: $DIVERGENT"

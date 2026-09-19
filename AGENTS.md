@@ -5,7 +5,7 @@ Marketplace/plugin de cinco skills em Markdown para desenvolvimento orientado po
 ## Stack
 
 - Skills em `SKILL.md` (frontmatter `name` + `description`)
-- Automação em Bash (`sync-brain.sh`, `package-brain.sh`)
+- Automação em Bash (`sync-brain.sh`, `package-brain.sh`, `bump-brain.sh`)
 - Manifestos JSON de plugin/marketplace para Claude e Codex
 - Ferramentas externas: `git`, `rsync`, `mktemp`
 
@@ -35,6 +35,7 @@ Marketplace/plugin de cinco skills em Markdown para desenvolvimento orientado po
 
 - `./sync-brain.sh` — baixa as skills do repositório-fonte e as instala em `.claude/skills/` e `.agents/skills/` (não toca em `.github/skills/`); também baixa os agentes locais (`BRAIN_AGENTS`) direto de `.claude/agents/` do repositório-fonte para `.claude/agents/`
 - `./package-brain.sh` — distribui `.claude/skills/` para `.agents/skills/`, `.github/skills/` e `plugins/brain-flows/skills/`. É o único caminho que atualiza `.github/skills/`, que não faz parte do `sync-brain.sh`
+- `./bump-brain.sh <versão>` — atualiza a versão nos cinco `SKILL.md` e nos dois `plugin.json`, com conferência de divergência; `package-brain.sh` aborta se divergirem
 - `claude plugin validate .` e `claude plugin validate ./plugins/brain-flows` — validam no Claude Code
 - `codex plugin marketplace add "$PWD"` — valida no Codex
 
@@ -43,7 +44,9 @@ Marketplace/plugin de cinco skills em Markdown para desenvolvimento orientado po
 - As cinco skills são fixas: `brainstorming`, `flow`, `flow-init`, `writing-plan`, `executing-plan`. Adicionar/remover exige atualizar a lista `BRAIN_SKILLS` em ambos os scripts.
 - Edite as skills em `.claude/skills/<skill>/` e depois rode `./package-brain.sh` para propagar à fonte canônica; nunca edite só um dos espelhos.
 - `SKILL.md` guarda o fluxo de decisão e uma tabela de "quando ler cada referência"; template obrigatório, tabela por stack ou guia longo vai para `references/` e é lido só no passo que precisa dele. Uma regra tem um único lugar canônico — não repita a mesma instrução no `SKILL.md` e na referência.
-- Mantenha a mesma `version` nos dois `plugin.json` (Claude e Codex).
+- Forma da instrução segue o tipo de falha: regra conhecida que se pula sob pressão → proibição + tabela de racionalização + sinais vermelhos; saída com formato errado → recipe positiva (o que a saída **é**, partes em ordem), nunca lista de proibições; elemento omitido → campo obrigatório no template; comportamento condicional → condicional sobre predicado observável. Cláusula de nuance ("não X, a menos que…") degrada a recipe — exceção real vira condicional própria. Empate vai para o texto mais curto.
+- Corte de bytes precisa de destino: conteúdo que rebate uma racionalização, ao ser cortado, vira linha de rubrica ou de tabela — nunca exclusão pura. Antes de cortar proibição de composição, micro-testar: 5 amostras com e sem a frase, contra um pedido pequeno, lendo cada saída à mão.
+- Versão via `./bump-brain.sh <versão>` — nunca edite os sete campos à mão; o `package-brain.sh` aborta se divergirem.
 - Registre mudanças relevantes em `CHANGELOG.md`.
 - Idioma da documentação e das skills: Português (Brasil).
 

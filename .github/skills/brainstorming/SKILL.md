@@ -3,7 +3,7 @@ name: brainstorming
 description: Explora intenção, requisitos e design antes da implementação. Use antes de qualquer trabalho criativo — criar features, construir componentes, adicionar funcionalidade ou modificar comportamento existente.
 license: MIT
 metadata:
-  version: "2.1.0"
+  version: "2.4.0"
 ---
 
 # Brainstorming
@@ -26,13 +26,15 @@ Resolvida a partir do diretório desta skill:
 
 Siga o fluxo completo quando houver criação ou decisão de comportamento, experiência, arquitetura, regra de negócio ou interação entre componentes.
 
-Dispense quando a mudança for puramente mecânica — nenhuma decisão a tomar porque a solução já está determinada pelo pedido, pelo padrão existente ou pela natureza da correção. Nesse caso, registre em uma frase por que não há design a decidir e libere a execução direta. Se surgir qualquer escolha com impacto observável, volte ao fluxo completo.
+Dispense quando a mudança for puramente mecânica — nenhuma decisão a tomar porque a solução já está determinada pelo pedido, pelo padrão existente ou pela natureza da correção. Nesse caso, registre em uma frase por que não há design a decidir e libere a execução direta. Se surgir qualquer escolha com impacto observável, volte ao fluxo completo. A classificação só sobe: complexidade descoberta no meio leva ao fluxo completo; nada volta a mecânico.
+
+Se o pedido for uma **pergunta de viabilidade** ("dá para…?", "é possível…?"), a saída é uma resposta, não um design: diga em 2–3 linhas o que vai investigar, investigue pelo caminho mais barato que ainda responda com precisão e devolva uma recomendação. Código produzido nesse caminho é descartável e sai rotulado como tal — mantê-lo é um pedido novo, que volta à Fase 0.
 
 ---
 
 ## Fase 1 — Intenção e contexto
 
-Primeiro fixe **o quê** o usuário quer, **por quê**, **onde** (features, telas e camadas afetadas) e **qual o impacto** no comportamento atual. Se o pedido for ambíguo, faça **uma pergunta de clarificação por vez**, começando pela que mais altera o design; não pergunte o que dá para inferir com segurança do código; pare quando houver contexto para comparar abordagens.
+Primeiro fixe **o quê** o usuário quer, **por quê**, **onde** (features, telas e camadas afetadas) e **qual o impacto** no comportamento atual. Antes de perguntar detalhes, olhe o escopo: se o pedido descreve subsistemas independentes, diga isso primeiro, proponha a ordem e trate só o primeiro nesta rodada — cada subsistema tem o próprio ciclo brainstorming → plano → execução. Multi-parte (`writing-plan`) é para **um** design com várias entregas, não para vários designs num pedido. Se o pedido for ambíguo, faça **uma pergunta de clarificação por vez**, de preferência com opções, começando pela que mais altera o design; não pergunte o que dá para inferir com segurança do código; pare quando houver contexto para comparar abordagens.
 
 Depois reúna o contexto já existente:
 
@@ -45,7 +47,7 @@ Depois reúna o contexto já existente:
 
 Contexto, alternativas e design saem em **uma única resposta**. Briefing e design em turnos separados dobram o texto sem acrescentar informação.
 
-**O que entra:** só o que o usuário ainda não sabe. Ele acabou de escrever o pedido — não o parafraseie de volta. Ele conhece o próprio projeto — descreva o estado atual apenas onde algum detalhe muda o design. Seção sem conteúdo real é **omitida**, nunca preenchida com texto de encher.
+**O que entra:** só o que o usuário ainda não sabe. Ele conhece o próprio projeto — descreva o estado atual apenas onde algum detalhe muda o design. Seção sem conteúdo real é **omitida**, nunca preenchida com texto de encher.
 
 **Orçamento:** mudança pequena ≤ 15 linhas, mudança ampla ≤ 40 (sem contar o Handoff). Estourou, corte uma seção — não comprima a prosa.
 
@@ -105,6 +107,7 @@ Interface de máquina, não leitura humana: o `writing-plan` copia este bloco pa
 - **Arquivos-chave:** [caminhos reais citados no design]
 - **Skill expert:** `<nome-expert>` + referências relevantes, ou "nenhuma encontrada"
 - **Flows a revisitar após implementação:** `docs/flow/<nome>.md` — [seções], ou "nenhum"
+- **Restrições globais:** [valor exato, piso de versão, nome/texto obrigatório, dependência proibida — uma por linha, ou omitir a linha]
 ```
 
 **Tipo de mudança** é a única classificação de TDD da cadeia — o `writing-plan` a reutiliza em vez de reclassificar. A atualização final dos flows pertence à execução (`executing-plan`), não ao brainstorming.
@@ -114,7 +117,5 @@ Interface de máquina, não leitura humana: o `writing-plan` copia este bloco pa
 ## Regras Gerais
 
 **Não bloqueie** — sem flows, a entrega ainda vale (design + próximo passo). Nunca impeça o trabalho por falta de documentação.
-
-**Não narre o processo.** O usuário recebe o resultado, não o percurso: nada de "analisei os flows", "considerei várias abordagens", "vou agora detalhar o design". A rubrica da Fase 3, a busca por skill expert e a leitura dos flows ficam na sua análise.
 
 Precisão das citações e uso de API deprecated são auditados na Fase 3 (B10 e B11 do catálogo), não repetidos aqui.
