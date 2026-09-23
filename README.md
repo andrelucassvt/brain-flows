@@ -89,19 +89,19 @@ It uses the plan's **design of origin** as the boundary for handling code drift:
 Execute the social login plan.
 ```
 
-### Optional: run the whole cycle unattended with the `brain-agent-loop` agent
+### Ciclo autônomo com `brain-goal`
 
-`brain-agent-loop` orchestrates the same chain without editing any of the three skills above. It only activates when you explicitly ask for full autonomy through the whole cycle, with no approval at any point — otherwise the normal pauses apply.
+`brain-goal` é um agente local para Claude Code, OpenCode e Codex. Use-o quando quiser delegar **o ciclo completo**: ele executa `brainstorming → writing-plan → executing-plan`, escolhe e registra o design, salva o plano e implementa sem pedir aprovação entre essas etapas. As cinco skills continuam disponíveis separadamente para o fluxo com aprovação humana.
 
-It skips every confirmation, including design approval: when there's more than one plausible option, the agent picks the recommended one itself, records why, and moves straight through `writing-plan` and `executing-plan` to a finished result. Real capability limits (a missing credential, an external dependency that can't be created) still exist, but instead of stopping to ask permission, the agent picks the most reasonable path and reports the limitation in the final summary.
-
-`brain-agent-loop` is not a skill and is not installed by the plugin. It's a local Claude Code subagent (`.claude/agents/brain-agent-loop.md`) that runs with `permissionMode: bypassPermissions`, so it also skips tool-confirmation prompts; `sync-brain.sh` fetches it into your project's `.claude/agents/` alongside the skills. It isn't available in Codex: plugin subagents ignore `permissionMode`, and Codex has no equivalent to a subagent with its own permission mode.
-
-Because it skips tool-confirmation prompts, it never works directly on the branch you had checked out: it opens an isolated worktree before starting, and finishes by committing, pushing, and opening a Pull Request — never an automatic merge. If it can't open a PR (no remote, `gh` not authenticated), it reports that as a capability limit and leaves the work committed in the worktree instead.
+Cada definição nativa contém o procedimento inteiro: `.claude/agents/brain-goal.md`, `.opencode/agents/brain-goal.md` e `.codex/agents/brain-goal.toml`. Os arquivos são gerados de `agents/brain-goal.md` por `bash package-agent.sh`, sem dependência entre plataformas no projeto consumidor. `./sync-brain.sh` instala os três; a instalação do plugin, sozinha, instala apenas as skills. O agente respeita as permissões da sessão e não autoriza push, deploy, merge ou outras ações externas por conta própria. No Codex, `/goal` pode manter o trabalho ativo, mas não substitui esse procedimento nem amplia permissões.
 
 ```text
-I don't want any human approval in this — pick the best design yourself and keep implementing without interruptions until it's done.
+Claude Code: @brain-goal Implemente esta mudança do design à verificação com autonomia.
+OpenCode:    @brain-goal Implemente esta mudança do design à verificação com autonomia.
+Codex:       Delegue ao agente brain-goal esta mudança completa, do design à verificação.
 ```
+
+O par existente `brain-agent-loop` / `brain-agent-loop-exec` continua como alternativa local do Claude Code para o fluxo que também tenta abrir uma Pull Request.
 
 ## Overview
 
@@ -137,7 +137,7 @@ docs/
 | Explore a change and decide how to implement it | `brainstorming` |
 | Turn an approved design into actionable steps | `writing-plan` |
 | Implement or resume an existing plan | `executing-plan` |
-| Run the whole cycle unattended, no approval at all | `brain-agent-loop` agent (local, not a skill) |
+| Delegar o ciclo completo com decisões de design autônomas | agente local `brain-goal` (Claude Code, OpenCode, Codex) |
 
 You do not need to run every skill for every task. A small mechanical fix can be made directly, while a larger feature benefits from the full cycle.
 
@@ -159,9 +159,15 @@ codex plugin marketplace add andrelucassvt/brain-flows
 
 In the Codex CLI or IDE, type `$` to select a skill or explicitly mention its name in the prompt. In the app, open the Plugins directory, select the **Brain Flows** marketplace, and install the **Brain Flows** plugin.
 
+Para instalar também o agente `brain-goal` nos três clientes, copie `sync-brain.sh` para a raiz do projeto consumidor e execute `./sync-brain.sh`.
+
+## Instalação no OpenCode
+
+Execute `./sync-brain.sh` na raiz do projeto consumidor. O OpenCode descobre as skills em `.claude/skills/` ou `.agents/skills/` e o agente local em `.opencode/agents/brain-goal.md`. Invoque o agente com `@brain-goal` e um pedido explícito de ciclo completo.
+
 ## Development and packaging
 
-The default source repository is `https://github.com/andrelucassvt/brain-flows`, on the `main` branch. Synchronization reads the skills from `plugins/brain-flows/skills/` and copies only the five Brain Flows skills to `.claude/skills/` and `.agents/skills/`; `package-brain.sh` also updates `.github/skills/`.
+The default source repository is `https://github.com/andrelucassvt/brain-flows`, on the `main` branch. Synchronization reads the skills from `plugins/brain-flows/skills/` and copies only the five Brain Flows skills to `.claude/skills/` and `.agents/skills/`, plus local agents from `.claude/agents/`, `.opencode/agents/`, and `.codex/agents/`; `package-brain.sh` also updates `.github/skills/`.
 
 ```bash
 ./sync-brain.sh
@@ -177,6 +183,12 @@ To recreate `plugins/brain-flows/skills/` from `.claude/skills/`, run:
 
 ```bash
 ./package-brain.sh
+```
+
+Ao editar o procedimento do agente, gere novamente as três definições nativas:
+
+```bash
+bash package-agent.sh
 ```
 
 Before a release, keep the same version in both `plugin.json` files, run the platform validators, and record the change in `CHANGELOG.md`.

@@ -5,13 +5,14 @@ Marketplace/plugin de cinco skills em Markdown para desenvolvimento orientado po
 ## Stack
 
 - Skills em `SKILL.md` (frontmatter `name` + `description`)
-- Automação em Bash (`sync-brain.sh`, `package-brain.sh`, `bump-brain.sh`)
+- Automação em Bash (`sync-brain.sh`, `package-brain.sh`, `package-agent.sh`, `bump-brain.sh`)
 - Manifestos JSON de plugin/marketplace para Claude e Codex
 - Ferramentas externas: `git`, `rsync`, `mktemp`
 
 ## Estrutura
 
 - `plugins/brain-flows/skills/` — fonte canônica das skills empacotadas no plugin
+- `agents/brain-goal.md` — fonte neutra do procedimento do agente autônomo; `package-agent.sh` gera as três definições nativas completas
 - `<skill>/references/` — templates longos e guias carregados sob demanda; `writing-plan`, `flow` e `flow-init` usam
 - `.claude/skills/`, `.agents/skills/`, `.github/skills/` — espelhos por plataforma, idênticos entre si
 - `plugins/brain-flows/.claude-plugin/plugin.json` e `.codex-plugin/plugin.json` — manifestos do plugin
@@ -21,19 +22,22 @@ Marketplace/plugin de cinco skills em Markdown para desenvolvimento orientado po
 
 ## Agentes locais
 
-- `.claude/agents/` guarda subagentes locais do Claude Code que não pertencem ao plugin distribuído — não são empacotados em `plugins/brain-flows/` nem instalados via marketplace.
-- O ciclo autônomo `brainstorming → writing-plan → executing-plan` sem nenhuma pausa de aprovação humana é dividido em dois agentes locais que rodam com `permissionMode: bypassPermissions`:
+- `.claude/agents/`, `.opencode/agents/` e `.codex/agents/` guardam definições nativas e completas dos agentes locais; elas não são empacotadas em `plugins/brain-flows/` nem instaladas via marketplace.
+- O ciclo autônomo anterior `brainstorming → writing-plan → executing-plan` é dividido em dois agentes locais que declaram `permissionMode: bypassPermissions`; versões atuais do Claude Code só aplicam esse modo ao subagente quando a sessão principal já está nele:
   - `brain-agent-loop` (`model: opus`) cobre a metade de design — `brainstorming` + `writing-plan` — e entrega a execução ao segundo agente via ferramenta Agent, dentro do mesmo worktree.
   - `brain-agent-loop-exec` (`model: sonnet`) cobre a metade de execução — `executing-plan` — e fecha o ciclo com commit, push e Pull Request.
   - A divisão existe porque brainstorming/planejamento exigem comparar alternativas e julgamento (Opus), enquanto seguir um plano já decidido é execução mecânica (Sonnet, mais barato/rápido). Um único agente não pode trocar de modelo no meio da própria execução — a troca só é possível entre agentes distintos.
-- Ambos ficam fora do plugin porque subagents de plugin ignoram os campos `permissionMode` e `model`, e o Codex não tem equivalente a subagent com modo de permissão ou modelo próprios.
-- Mesmo fora do plugin, os dois são sincronizados por `sync-brain.sh`: o script busca `.claude/agents/<agente>.md` direto do repositório-fonte (lista `BRAIN_AGENTS`) e copia para `.claude/agents/` local, sem passar por `plugins/brain-flows/`. `.claude/agents/` local É a fonte de verdade — editar ali direto, sem passo de empacotamento equivalente ao `package-brain.sh`.
-- Só são sincronizados para `.claude/agents/` — não são espelhados em `.agents/skills/`, `.github/skills/` nem `plugins/brain-flows/skills/`, porque `permissionMode`/`model` por agente são conceitos exclusivos do Claude Code.
+- Ambos ficam fora do plugin porque subagentes de plugin Claude Code ignoram `permissionMode`. Os clientes atuais do Codex aceitam agentes locais em `.codex/agents/*.toml`, mas subagentes herdam as permissões da sessão.
+- O novo `brain-goal` conduz o ciclo completo sem as pausas de aprovação das skills em Claude Code, OpenCode e Codex. O texto de manutenção fica em `agents/brain-goal.md`; `bash package-agent.sh` gera os três arquivos nativos com o procedimento inteiro. Cada arquivo gerado funciona sem consultar arquivos das outras plataformas.
+- Os agentes locais são sincronizados por `sync-brain.sh`: a lista `BRAIN_AGENTS` copia os arquivos de `.claude/agents/`, e `BRAIN_NATIVE_AGENTS` copia os arquivos de OpenCode e Codex. Nenhum passa por `plugins/brain-flows/`. Edite `agents/brain-goal.md`, gere as três definições e versione-as juntas.
+- Os agentes não são espelhados em `.agents/skills/`, `.github/skills/` nem `plugins/brain-flows/skills/`, porque são configurações locais distintas das skills compartilhadas.
 - Novos agentes locais com `permissionMode: bypassPermissions` seguem o mesmo padrão: adicionar a `BRAIN_AGENTS` em `sync-brain.sh`, viver só em `.claude/agents/`, nunca dentro de `plugins/brain-flows/`.
 
 ## Comandos
 
 - `./sync-brain.sh` — baixa as skills do repositório-fonte e as instala em `.claude/skills/` e `.agents/skills/` (não toca em `.github/skills/`); também baixa os agentes locais (`BRAIN_AGENTS`) direto de `.claude/agents/` do repositório-fonte para `.claude/agents/`
+- O mesmo sync instala as definições completas de `brain-goal` em `.opencode/agents/` e `.codex/agents/`.
+- `bash package-agent.sh` — gera as três definições nativas e autossuficientes de `brain-goal` a partir de `agents/brain-goal.md`.
 - `./package-brain.sh` — distribui `.claude/skills/` para `.agents/skills/`, `.github/skills/` e `plugins/brain-flows/skills/`. É o único caminho que atualiza `.github/skills/`, que não faz parte do `sync-brain.sh`
 - `./bump-brain.sh <versão>` — atualiza a versão nos cinco `SKILL.md` e nos dois `plugin.json`, com conferência de divergência; `package-brain.sh` aborta se divergirem
 - `claude plugin validate .` e `claude plugin validate ./plugins/brain-flows` — validam no Claude Code

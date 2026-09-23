@@ -2,6 +2,11 @@
 
 Todas as mudanças relevantes deste projeto serão registradas aqui.
 
+## Não lançado
+
+- Novo agente local `brain-goal` para Claude Code, OpenCode e Codex: conduz `brainstorming → writing-plan → executing-plan` após pedido explícito de autonomia, registra decisões de design e respeita as permissões da sessão.
+- `agents/brain-goal.md` é a fonte neutra; `bash package-agent.sh` gera definições completas e independentes em `.claude/agents/`, `.opencode/agents/` e `.codex/agents/`. `sync-brain.sh` instala essas definições fora do plugin; a versão das cinco skills permanece `2.4.0`.
+
 ## 2.4.0 — 2026-09-19
 
 Roteiro completo de `docs/analise-superpowers-2026-09.md` (S1–S26): decisões registradas em vez de paradas, contratos entre fases, revisor com contrato e ferramental de versão — em três grupos, publicados juntos.

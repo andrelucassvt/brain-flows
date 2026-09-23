@@ -2,9 +2,8 @@
 # Busca as cinco skills do Brain Flows no repositório-fonte e as instala em:
 #   .claude/skills/
 #   .agents/skills/
-# Também busca os agentes locais (ex.: brain-agent-loop) direto de .claude/agents/
-# no repositório-fonte e os instala em .claude/agents/ — não passam pelo
-# plugin, porque subagents de plugin ignoram o campo permissionMode.
+# Também busca os agentes locais e suas definições nativas completas direto do
+# repositório-fonte. Agentes locais não passam pelo plugin.
 #   chmod +x sync-brain.sh
 #   ./sync-brain.sh
 
@@ -17,7 +16,8 @@ SOURCE_BRANCH="${SOURCE_BRANCH:-main}"
 SOURCE_SKILLS_PATH="${SOURCE_SKILLS_PATH:-plugins/brain-flows/skills}"
 SOURCE_AGENTS_PATH="${SOURCE_AGENTS_PATH:-.claude/agents}"
 BRAIN_SKILLS=(brainstorming flow flow-init writing-plan executing-plan)
-BRAIN_AGENTS=(brain-agent-loop brain-agent-loop-exec)
+BRAIN_AGENTS=(brain-agent-loop brain-agent-loop-exec brain-goal)
+BRAIN_NATIVE_AGENTS=(.opencode/agents/brain-goal.md .codex/agents/brain-goal.toml)
 TARGET_SKILLS_DIRS=(
   "$SCRIPT_DIR/.claude/skills"
   "$SCRIPT_DIR/.agents/skills"
@@ -28,6 +28,7 @@ TMP_DIR="$(mktemp -d)"
 SOURCE_DIR="$TMP_DIR/source"
 STAGING_DIR="$TMP_DIR/skills"
 STAGING_AGENTS_DIR="$TMP_DIR/agents"
+STAGING_NATIVE_AGENTS_DIR="$TMP_DIR/native-agents"
 
 cleanup() {
   rm -rf "$TMP_DIR"
@@ -93,12 +94,27 @@ for agent in "${BRAIN_AGENTS[@]}"; do
   echo "  ✅ $agent"
 done
 
+for native_agent in "${BRAIN_NATIVE_AGENTS[@]}"; do
+  source_native_file="$SOURCE_DIR/$native_agent"
+  if [ ! -f "$source_native_file" ]; then
+    echo "  ❌ Definição nativa ausente no repositório-fonte: $native_agent" >&2
+    exit 1
+  fi
+  mkdir -p "$STAGING_NATIVE_AGENTS_DIR/$(dirname "$native_agent")"
+  cp "$source_native_file" "$STAGING_NATIVE_AGENTS_DIR/$native_agent"
+done
+
 mkdir -p "$TARGET_AGENTS_DIR"
 for agent in "${BRAIN_AGENTS[@]}"; do
   cp "$STAGING_AGENTS_DIR/$agent.md" "$TARGET_AGENTS_DIR/$agent.md"
 done
 
-echo "✅ Agentes locais sincronizados em .claude/agents/ (não fazem parte do plugin)."
+for native_agent in "${BRAIN_NATIVE_AGENTS[@]}"; do
+  mkdir -p "$SCRIPT_DIR/$(dirname "$native_agent")"
+  cp "$STAGING_NATIVE_AGENTS_DIR/$native_agent" "$SCRIPT_DIR/$native_agent"
+done
+
+echo "✅ Agentes locais sincronizados em .claude/agents/, .opencode/agents/ e .codex/agents/ (fora do plugin)."
 
 migrate_root_dir_to_docs() {
   local name="$1"
