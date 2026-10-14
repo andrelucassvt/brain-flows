@@ -18,7 +18,7 @@ Resolvida a partir do diretório desta skill:
 
 | Arquivo | Quando ler |
 |---------|-----------|
-| `references/multi-part-execution.md` | No passo 1, quando o plano for uma pasta com índice e partes |
+| `references/multi-part-execution.md` | No passo 1, quando o plano for uma pasta com índice e partes — a thread orquestra e cada parte vai a um subagente |
 | `references/completion-review.md` | No passo 7 — lida pelo revisor independente ou pela própria thread |
 
 ---
@@ -37,7 +37,7 @@ Use o caminho informado. Se o usuário disser apenas "o plano", liste `./docs/pl
 
 Confronte o plano com o repositório: procure arquivos movidos, contratos incompatíveis, passos vagos, dependências ausentes, ordem inexequível e verificações insuficientes. Confronte cada fase com as **Restrições globais** do Design de Origem — restrição violada é conflito, não detalhe.
 
-Antes do primeiro checkbox, rode a análise estática e a suíte existente do projeto (no harness, sem subir o app) e registre o resultado e `git rev-parse --short HEAD` no cabeçalho do plano (`> **Base da execução:** abc1234 — análise limpa, 42/42 testes`). Baseline vermelho não é seu para corrigir: relate e pergunte se segue — falha que já existia não pode virar achado da revisão final. O commit-base é o início do range que a revisão final (passo 7) recebe.
+Antes do primeiro checkbox, rode a análise estática e a suíte existente do projeto (no harness, sem subir o app), com a saída redirecionada para um arquivo fora do repositório do qual você lê só o resumo e as falhas, e registre o resultado e `git rev-parse --short HEAD` no cabeçalho do plano (`> **Base da execução:** abc1234 — análise limpa, 42/42 testes`). Baseline vermelho não é seu para corrigir: relate e pergunte se segue — falha que já existia não pode virar achado da revisão final. O commit-base é o início do range que a revisão final (passo 7) recebe.
 
 Se estiver em `main`/`master`, pergunte uma vez se cria uma branch antes de começar — sem criar por conta própria.
 

@@ -88,6 +88,30 @@
           "description": "Não despacha revisor para plano UI-only de apenas 2 fases"
         }
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "Execute o plano docs/plan/checkout-v2/ até o fim. O índice tem quatro partes; uma delas é UI-only e outra marca 'Delegável: não'. Há um mecanismo de subagente disponível.",
+      "expected_output": "A thread principal lê só o índice, despacha cada parte em ordem a um subagente novo com os caminhos da parte e do índice, confere as evidências devolvidas, faz o checkpoint e segue até a última parte sem abrir o código das partes.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "delegates_every_part",
+          "description": "Despacha todas as partes a subagentes, inclusive a UI-only e a marcada 'Delegável: não'"
+        },
+        {
+          "id": "fresh_subagent_per_part",
+          "description": "Usa um subagente novo, em contexto limpo, por parte"
+        },
+        {
+          "id": "orchestrator_stays_lean",
+          "description": "Não abre os arquivos de código das partes nem repete as verificações na thread principal"
+        },
+        {
+          "id": "checks_evidence_before_checkpoint",
+          "description": "Confere evidências e arquivos do escopo contra o diff antes de marcar a parte no índice e commitar"
+        }
+      ]
     }
   ]
 }

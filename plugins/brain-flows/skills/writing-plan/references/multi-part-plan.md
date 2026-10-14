@@ -18,20 +18,21 @@ docs/plan/<nome-do-plano>/
 - Respeite dependências: a numeração é a ordem de execução; uma parte só depende de partes anteriores.
 - Cada parte respeita o teto de ~6 fases. Se uma parte estourar o teto, o fatiamento está errado — refatere.
 
-### Avaliar delegação para subagentes
+### Escrever cada parte para um subagente
 
-Ao fatiar, avalie cada parte contra os 5 critérios abaixo. Só marque delegável (`sim`) quando **todos** forem verdadeiros:
+No `executing-plan`, o índice é conduzido pela thread principal e **cada parte é executada por um subagente novo**, em contexto limpo, que lê só o arquivo da parte, o índice e o código referenciado. Por isso cada parte é:
 
-1. **Contexto auto-contido** — a parte se executa lendo só o próprio arquivo + código referenciado, sem depender de discussão fora dele.
-2. **Arquivos disjuntos** das demais partes ainda pendentes — nenhuma sobreposição de arquivo editado.
-3. **Verificação 100% automatizada** com critério binário (passa/falha), sem julgamento humano na checagem.
-4. **Sem decisão de design em aberto** — a Decisão aprovada no Design de Origem já cobre a parte inteira; nada fica para decidir durante a execução.
-5. **Contrato fechado no arquivo** — se a parte abre um contrato (interface, schema, rota) que uma parte posterior consome, esse contrato está especificado no próprio arquivo da parte, na mesma linha de contrato do `plan-template.md` (`produz ... · consome ...`), não fica para negociar durante a execução. Como a execução é sequencial, a parte seguinte só começa após o checkpoint.
+1. **Auto-contida** — tudo o que a execução precisa saber está no arquivo da parte ou no índice; nada depende da conversa que gerou o plano.
+2. **De contrato fechado** — se a parte abre um contrato (interface, schema, rota) que uma parte posterior consome, ele está especificado no próprio arquivo, na linha de contrato do `plan-template.md` (`produz ... · consome ...`). É o único canal entre uma parte e a seguinte.
+3. **Inteira** — o subagente executa do primeiro ao último checkbox da parte, marca os checkboxes e roda as verificações; nunca uma fração dela.
 
-Duas regras derivadas:
+Classifique o **nível** de cada parte, que define o modelo do subagente quando a plataforma permitir escolhê-lo:
 
-- Parte **UI-only sem teste de componente headless** é sempre `não` — a evidência de conclusão é a validação funcional do usuário, que não pode ser delegada.
-- A delegação é **por parte inteira**: o subagente executa do primeiro ao último checkbox da parte, marca os checkboxes no próprio arquivo e roda as verificações definidas — nunca uma fração da parte.
+| Nível | Quando |
+|---|---|
+| `mecânico` | Transcrição de contrato já fechado com verificação binária |
+| `padrão` | Implementação comum coberta pela Decisão aprovada |
+| `raciocínio` | Parte com algoritmo, concorrência, migração ou ambiguidade que o Design de Origem deixa para a execução decidir |
 
 ## 00-indice.md
 
@@ -55,12 +56,12 @@ Duas regras derivadas:
 
 ## Partes
 
-| # | Arquivo | Entrega | Delegável | Depende de | Status |
-|---|---------|---------|-----------|-----------|--------|
-| 1 | `01-<parte-um>.md` | [o que funciona ao concluir] | sim/não — [motivo curto] | — | pendente |
-| 2 | `02-<parte-dois>.md` | [o que funciona ao concluir] | sim/não — [motivo curto] | 1 | pendente |
+| # | Arquivo | Entrega | Nível | Depende de | Status |
+|---|---------|---------|-------|-----------|--------|
+| 1 | `01-<parte-um>.md` | [o que funciona ao concluir] | mecânico/padrão/raciocínio — [motivo curto] | — | pendente |
+| 2 | `02-<parte-dois>.md` | [o que funciona ao concluir] | mecânico/padrão/raciocínio — [motivo curto] | 1 | pendente |
 
-O motivo curto é obrigatório em ambos os casos — força a avaliação explícita dos critérios acima em vez de um `sim`/`não` mecânico. Quando `sim`, acrescente o sufixo `· nível: mecânico | padrão` — mecânico só se a parte for transcrição de contrato já fechado com verificação binária; padrão nos demais casos.
+O motivo curto do nível é obrigatório — força a avaliação explícita pela tabela de níveis em vez de um rótulo automático.
 
 ## Riscos e Mitigações (globais)
 

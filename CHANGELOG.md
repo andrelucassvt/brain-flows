@@ -6,6 +6,8 @@ Todas as mudanças relevantes deste projeto serão registradas aqui.
 
 - Novo agente local `brain-goal` para Claude Code, OpenCode e Codex: conduz `brainstorming → writing-plan → executing-plan` após pedido explícito de autonomia, registra decisões de design e respeita as permissões da sessão.
 - `agents/brain-goal.md` é a fonte neutra; `bash package-agent.sh` gera definições completas e independentes em `.claude/agents/`, `.opencode/agents/` e `.codex/agents/`. `sync-brain.sh` instala essas definições fora do plugin; a versão das cinco skills permanece `2.4.0`.
+- **Plano multi-parte orquestrado:** no `executing-plan`, a thread principal conduz o `00-indice.md` e despacha **toda** parte a um subagente novo em contexto limpo — a delegação deixa de depender dos 5 critérios. O subagente não fala com o usuário: condição de parada vira `BLOQUEADA` com a pergunta pronta, e a thread resolve e redespacha. O retorno inclui os itens de validação manual; a atualização de flows ao fim também é delegada; a saída do baseline vai para arquivo. Sem subagente, a thread executa inline.
+- `writing-plan`: a coluna `Delegável` do índice vira `Nível` (`mecânico | padrão | raciocínio`), que escolhe o modelo do subagente; os critérios de delegação viram requisitos de escrita (parte auto-contida, contrato fechado, parte inteira). Planos antigos com `Delegável` seguem executáveis.
 
 ## 2.4.0 — 2026-09-19
 
