@@ -1,7 +1,7 @@
 {
   "name": "brain-flows",
-  "description": "Brainstorming, documentação de flows, planejamento e execução estruturada de mudanças.",
-  "version": "2.4.0",
+  "description": "Documentação de flows de features e do mapa do projeto, referenciada no AGENTS.md para orientar agentes.",
+  "version": "3.0.0",
   "author": {
     "name": "André Salvador"
   },

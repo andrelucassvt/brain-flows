@@ -8,7 +8,7 @@
     {
       "name": "brain-flows",
       "source": "./plugins/brain-flows",
-      "description": "Workflow de brainstorming, flows, planejamento e execução.",
+      "description": "Documentação de flows de features e mapa do projeto para orientar agentes.",
       "category": "Development"
     }
   ]

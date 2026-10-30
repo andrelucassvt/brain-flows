@@ -1,28 +1,28 @@
 #!/usr/bin/env bash
-# Atualiza a versão das cinco skills e dos dois manifestos de plugin.
-#   ./bump-brain.sh 2.2.0
+# Atualiza a versão das duas skills e dos dois manifestos de plugin.
+#   ./bump-brain.sh 3.0.0
 #
-# A versão vive em sete lugares: `metadata.version` nos cinco `SKILL.md`
+# A versão vive em quatro lugares: `metadata.version` nos dois `SKILL.md`
 # e `version` nos dois `plugin.json` (Claude e Codex). Editar à mão um
 # deles e esquecer outro é o erro que este script elimina.
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BRAIN_SKILLS=(brainstorming flow flow-init writing-plan executing-plan)
+BRAIN_SKILLS=(flow flow-init)
 PLUGIN_JSONS=(
   "$SCRIPT_DIR/plugins/brain-flows/.claude-plugin/plugin.json"
   "$SCRIPT_DIR/plugins/brain-flows/.codex-plugin/plugin.json"
 )
 
 if [ "${1:-}" = "" ]; then
-  echo "Uso: ./bump-brain.sh <versão>  (ex.: ./bump-brain.sh 2.2.0)" >&2
+  echo "Uso: ./bump-brain.sh <versão>  (ex.: ./bump-brain.sh 3.0.0)" >&2
   exit 1
 fi
 
 VERSION="$1"
 if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-  echo "Versão inválida: '$VERSION' — esperado X.Y.Z (ex.: 2.2.0)." >&2
+  echo "Versão inválida: '$VERSION' — esperado X.Y.Z (ex.: 3.0.0)." >&2
   exit 1
 fi
 
@@ -47,7 +47,7 @@ for plugin_json in "${PLUGIN_JSONS[@]}"; do
   echo "  ✅ ${plugin_json#"$SCRIPT_DIR/"} → $VERSION"
 done
 
-echo "🔍 Conferindo divergência nos sete lugares..."
+echo "🔍 Conferindo divergência nos quatro lugares..."
 DIVERGENT="$({ grep -h -o 'version: "[0-9.]*"' "$SCRIPT_DIR"/.claude/skills/*/SKILL.md; grep -h -o '"version": "[0-9.]*"' "${PLUGIN_JSONS[@]}"; } | grep -o '[0-9][0-9.]*' | sort -u)"
 if [ "$(printf '%s\n' "$DIVERGENT" | wc -l)" -ne 1 ]; then
   echo "Versões divergentes após o bump:" >&2
@@ -55,4 +55,4 @@ if [ "$(printf '%s\n' "$DIVERGENT" | wc -l)" -ne 1 ]; then
   exit 1
 fi
 
-echo "🔖 Versão única: $VERSION (5 skills + 2 manifestos). Rode ./package-brain.sh para propagar."
+echo "🔖 Versão única: $VERSION (2 skills + 2 manifestos). Rode ./package-brain.sh para propagar."

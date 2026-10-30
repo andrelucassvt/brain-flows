@@ -1,10 +1,9 @@
 ---
 generated_at: 2026-07-22
-source_commit: 5c5a035
+source_commit: a061589
 source_state: dirty
-verified_at: 2026-09-03
+verified_at: 2026-10-30
 status: current
-related_plans: [docs/plan/brain-flows-2-0-0.md]
 ---
 
 # Sugestões de Flows a Documentar
@@ -26,30 +25,11 @@ related_plans: [docs/plan/brain-flows-2-0-0.md]
 
 ---
 
-### Skill `brainstorming`
-**Arquivo a criar:** `docs/flow/brainstorming.md`
-**Resumo:** Documenta o processo de esclarecer o objetivo, ler flows relacionados, comparar alternativas, auditar o design com rubrica compacta e emitir o bloco de handoff após aprovação.
-
----
-
-### Skill `writing-plan`
-**Arquivo a criar:** `docs/flow/writing-plan.md`
-**Resumo:** Documenta como o handoff do brainstorming vira um plano acionável em `docs/plan/`, escolhendo Template curto para até 2 fases ou formato completo/multi-parte, com Design de Origem, checkboxes e verificações.
-
----
-
-### Skill `executing-plan`
-**Arquivo a criar:** `docs/flow/executing-plan.md`
-**Resumo:** Documenta como o plano é revisado contra o repositório, executado uma tarefa por vez, com revisor independente para Logic ou 3+ fases quando possível, fallback direto e atualização dos flows afetados.
-
----
-
 ### Script `package-brain.sh`
 **Arquivo a criar:** `docs/flow/package-brain.md`
-**Resumo:** Documenta o empacotamento das cinco skills de `.claude/skills/` para `plugins/brain-flows/skills/` via staging e `rsync --delete` — contrapartida do fluxo já documentado em `sync-brain.md`.
+**Resumo:** Documenta a distribuição das duas skills de `.claude/skills/` para `.agents/skills/`, `.github/skills/` e `plugins/brain-flows/skills/` via staging e `rsync --delete`, com conferência de versão única — contrapartida do fluxo já documentado em `sync-brain.md`.
 
 ## Já documentados
 
 - `docs/flow/project-structure.md` — Estrutura geral do projeto
 - `docs/flow/sync-brain.md` — Sincronização das skills via `sync-brain.sh`
-</content>

@@ -2,12 +2,23 @@
 
 Todas as mudanças relevantes deste projeto serão registradas aqui.
 
-## Não lançado
+## 3.0.0 — 2026-10-30
 
-- Novo agente local `brain-goal` para Claude Code, OpenCode e Codex: conduz `brainstorming → writing-plan → executing-plan` após pedido explícito de autonomia, registra decisões de design e respeita as permissões da sessão.
-- `agents/brain-goal.md` é a fonte neutra; `bash package-agent.sh` gera definições completas e independentes em `.claude/agents/`, `.opencode/agents/` e `.codex/agents/`. `sync-brain.sh` instala essas definições fora do plugin; a versão das cinco skills permanece `2.4.0`.
-- **Plano multi-parte orquestrado:** no `executing-plan`, a thread principal conduz o `00-indice.md` e despacha **toda** parte a um subagente novo em contexto limpo — a delegação deixa de depender dos 5 critérios. O subagente não fala com o usuário: condição de parada vira `BLOQUEADA` com a pergunta pronta, e a thread resolve e redespacha. O retorno inclui os itens de validação manual; a atualização de flows ao fim também é delegada; a saída do baseline vai para arquivo. Sem subagente, a thread executa inline.
-- `writing-plan`: a coluna `Delegável` do índice vira `Nível` (`mecânico | padrão | raciocínio`), que escolhe o modelo do subagente; os critérios de delegação viram requisitos de escrita (parte auto-contida, contrato fechado, parte inteira). Planos antigos com `Delegável` seguem executáveis.
+Brain Flows passa a ser só documentação de flows. O ciclo de skills de processo ficou datado diante dos modelos atuais; o que permanece é o mapa do projeto e dos fluxos, consumido pelo agente via `AGENTS.md`.
+
+### Removido (incompatível)
+
+- Skills `brainstorming`, `writing-plan` e `executing-plan`, com suas referências e evals. As mudanças ainda não lançadas dessas skills (plano multi-parte orquestrado, coluna `Nível`) foram descartadas junto.
+- Agentes locais `brain-agent-loop`, `brain-agent-loop-exec` e `brain-goal` (Claude Code, OpenCode e Codex), a fonte `agents/brain-goal.md` e o script `package-agent.sh` — incluindo o `brain-goal` que nunca chegou a ser lançado.
+- Campo `related_plans` do frontmatter dos flows e de `project-structure.md`: não há mais planos em `docs/plan/` para referenciar.
+
+### Alterado
+
+- **Bloco de flows do `AGENTS.md` gerado pelo `flow-init`** (seção 4.1 do guia): além de consultar os flows pelo `**Resumo:**` antes da tarefa, o agente atualiza o flow da feature alterada no mesmo trabalho (incluindo `verified_at`, `source_commit`, `source_state`) e `project-structure.md` quando stack, estrutura ou comandos mudam; invoca `flow` só para feature sem flow. A manutenção dos flows, antes feita pelo `executing-plan`, passa a viver no `AGENTS.md`, sem depender de skill.
+- `flow`: critérios de utilidade e anti-padrões passam a citar a seleção por `**Resumo:**` feita pelo agente via `AGENTS.md`, não pelo `brainstorming`.
+- `sync-brain.sh` instala só `flow` e `flow-init` e remove do consumidor as skills e os arquivos de agente descontinuados (`LEGACY_SKILLS`, `LEGACY_AGENT_FILES`); outras skills e agentes do projeto ficam intactos.
+- `package-brain.sh` e `bump-brain.sh` operam sobre duas skills; a versão vive em quatro lugares (2 `SKILL.md` + 2 `plugin.json`).
+- Manifestos, `README.md`, `AGENTS.md`, `docs/flow/` e `submission/evals.json` refletem as duas skills. Removidos `docs/plan/`, `docs/analise-superpowers-2026-09.md` e as imagens do workflow antigo em `docs/assets/`.
 
 ## 2.4.0 — 2026-09-19
 

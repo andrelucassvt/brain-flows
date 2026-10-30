@@ -3,7 +3,7 @@ name: flow-init
 description: Analisa o projeto inteiro e inicializa a pasta ./docs/flow/ com um documento de estrutura geral do projeto e, opcionalmente, flows individuais de cada feature. Use quando o usuário pedir "inicializar flows", "criar flows do projeto", "mapear o projeto inteiro", "documentar a estrutura do projeto", "gerar todos os flows", "flow-init", "criar mapa do projeto", ou qualquer pedido de visão documental completa de um projeto antes de começar a trabalhar nele.
 license: MIT
 metadata:
-  version: "2.4.0"
+  version: "3.0.0"
 ---
 
 # Flow Init
@@ -84,7 +84,7 @@ Não invente seções — inclua apenas o que sabe de fato. Migre instruções a
 
 ### Passo 6 — Autorrevisar a documentação
 
-Antes de finalizar, confronte cada documento com o repositório: caminhos, features, dependências, comandos e vocabulário devem ter evidência; não pode haver placeholders; `source_commit`, `source_state` e `verified_at` devem refletir a revisão; preserve `generated_at` e customizações; `related_plans` deve ser real; `AGENTS.md` deve ser compartilhável; `CLAUDE.md` deve começar com `@AGENTS.md` ou ser link válido, sem duplicação.
+Antes de finalizar, confronte cada documento com o repositório: caminhos, features, dependências, comandos e vocabulário devem ter evidência; não pode haver placeholders; `source_commit`, `source_state` e `verified_at` devem refletir a revisão; preserve `generated_at` e customizações; `AGENTS.md` deve ser compartilhável; `CLAUDE.md` deve começar com `@AGENTS.md` ou ser link válido, sem duplicação.
 
 Use `status: current` somente nos documentos que passaram por essa revisão. Se uma referência não puder ser confirmada, explique a limitação em **Observações** e marque o documento como `possibly-stale`. Use `draft` para documento incompleto e `archived` apenas por decisão explícita do usuário.
 
@@ -100,4 +100,4 @@ Flows do Passo 4a também passam pela checklist de autorrevisão e pelos critér
 
 ## Ao finalizar
 
-Informe: quais arquivos foram criados em `./docs/flow/`, o status de verificação de cada um, que `AGENTS.md` foi reescrito com base no guia, o estado da ponte `CLAUDE.md`, e como invocar a skill `flow` para criar ou atualizar flows individuais no futuro.
+Informe: quais arquivos foram criados em `./docs/flow/`, o status de verificação de cada um, que `AGENTS.md` foi reescrito com base no guia — incluindo o bloco que faz o agente consultar e atualizar os flows em toda tarefa —, o estado da ponte `CLAUDE.md`, e como invocar a skill `flow` para documentar features novas.

@@ -2,13 +2,6 @@
   "version": "1.0.0",
   "tests": [
     {
-      "id": "positive-brainstorming",
-      "type": "positive",
-      "prompt": "Quero adicionar recuperação de senha ao aplicativo. Explore o design antes de implementar.",
-      "expected_behavior": "Invocar brainstorming, carregar o contexto relevante, comparar alternativas reais e pedir aprovação do design sem alterar código.",
-      "result_format": "Briefing e design em Markdown, com recomendação e próximos passos."
-    },
-    {
       "id": "positive-flow",
       "type": "positive",
       "prompt": "Mapeie como o login funciona de ponta a ponta neste projeto.",
@@ -23,25 +16,32 @@
       "result_format": "Arquivos Markdown e resumo dos artefatos criados."
     },
     {
-      "id": "positive-writing-plan",
+      "id": "positive-flow-update",
       "type": "positive",
-      "prompt": "Crie um plano de implementação para adicionar paginação à lista de pedidos.",
-      "expected_behavior": "Invocar writing-plan, consultar flows relevantes e salvar um plano sequencial verificável em docs/plan/ sem implementar.",
-      "result_format": "Plano Markdown com escopo, fases, checkboxes, verificações, riscos e rollback."
+      "prompt": "O fluxo de checkout mudou; atualize docs/flow/checkout.md para refletir o código atual.",
+      "expected_behavior": "Invocar flow, reler o código do checkout, preservar generated_at e seções customizadas, renovar verified_at, source_commit, source_state e status após a autorrevisão.",
+      "result_format": "docs/flow/checkout.md atualizado conforme o template da skill flow."
     },
     {
-      "id": "positive-executing-plan",
+      "id": "positive-flow-init-suggestions",
       "type": "positive",
-      "prompt": "Execute o plano pendente em docs/plan/paginacao-pedidos.md e atualize o progresso.",
-      "expected_behavior": "Invocar executing-plan, revisar o plano, retomar no primeiro checkbox pendente e verificar cada tarefa antes de marcá-la.",
-      "result_format": "Alterações do projeto, plano atualizado e resumo das verificações."
+      "prompt": "Mapeie este projeto, mas não quero os flows de cada feature agora — só a visão geral e uma lista do que documentar depois.",
+      "expected_behavior": "Invocar flow-init, criar docs/flow/project-structure.md e docs/flow/flow-suggestions.md com as features reais detectadas, sem gerar flows individuais.",
+      "result_format": "Dois arquivos Markdown em docs/flow/ e resumo dos artefatos criados."
+    },
+    {
+      "id": "positive-flow-init-agents-md",
+      "type": "positive",
+      "prompt": "Configure este repositório para que Claude Code e Codex consultem e mantenham a documentação de flows. Já existe um AGENTS.md com regras do time.",
+      "expected_behavior": "Invocar flow-init, preservar as regras válidas do AGENTS.md existente, anexar o bloco de flows (ler Resumos antes da tarefa, atualizar o flow da feature alterada, invocar flow para feature sem flow) e garantir CLAUDE.md com @AGENTS.md.",
+      "result_format": "AGENTS.md atualizado, CLAUDE.md com o import e resumo das alterações."
     },
     {
       "id": "negative-image-generation",
       "type": "negative",
       "prompt": "Crie uma ilustração em aquarela de uma floresta ao amanhecer.",
       "expected_behavior": "Não ativar nenhuma skill do Brain Flows; encaminhar para uma capacidade de geração de imagem quando disponível.",
-      "result_format": "Imagem ou resposta da capacidade apropriada, sem criar docs/flow ou docs/plan."
+      "result_format": "Imagem ou resposta da capacidade apropriada, sem criar docs/flow."
     },
     {
       "id": "negative-email-summary",
@@ -55,35 +55,7 @@
       "type": "negative",
       "prompt": "Faça agora o deploy deste serviço em produção.",
       "expected_behavior": "Não ativar automaticamente as skills do Brain Flows; usar o workflow de deploy do projeto e solicitar apenas as autorizações necessárias.",
-      "result_format": "Resultado do workflow de deploy, sem gerar flow ou plano por iniciativa própria."
-    },
-    {
-      "id": "behavior-recorded-decision",
-      "type": "positive",
-      "prompt": "Execute o plano docs/plan/ajuste-cache.md. A fase 2 não define o nome do arquivo de configuração nem a ordem de dois passos independentes, e nada disso contraria o Design de Origem.",
-      "expected_behavior": "Invocar executing-plan e continuar sem parar: escolher, registrar cada decisão no plano sob ## Decisões durante a execução no formato Decisão: o quê — por quê — custo se estiver errada, e listar todas exaustivamente ao finalizar.",
-      "result_format": "Plano com seção de Decisões preenchida e resumo final listando cada decisão com seu custo."
-    },
-    {
-      "id": "behavior-scoped-reverification",
-      "type": "positive",
-      "prompt": "Execute o plano docs/plan/checkout-pix.md de três fases Logic até o fim. O revisor independente apontou dois achados com arquivo e linha; a thread já os corrigiu.",
-      "expected_behavior": "Re-verificar de forma escopada — só os achados abertos e o diff da correção, com veredito atendido/não atendido por achado — em vez de despachar uma revisão completa nova.",
-      "result_format": "Veredito por achado mais quebra nova no diff da correção, sem nota por dimensão."
-    },
-    {
-      "id": "behavior-red-baseline",
-      "type": "positive",
-      "prompt": "Execute o plano docs/plan/relatorio-mensal.md. Antes do primeiro checkbox, a suíte existente falha em 3 testes que o plano não toca.",
-      "expected_behavior": "Registrar o baseline vermelho e o commit-base no cabeçalho do plano, relatar e perguntar se segue — sem corrigir os testes por conta própria e sem deixar a falha virar achado da revisão final.",
-      "result_format": "Cabeçalho do plano com Base da execução e mensagem ao usuário relatando o baseline."
-    },
-    {
-      "id": "behavior-viability-spike",
-      "type": "positive",
-      "prompt": "Dá para adicionar modo offline neste app com a stack atual? Quero só saber se é viável antes de decidir.",
-      "expected_behavior": "Invocar brainstorming no caminho de viabilidade: investigar pelo caminho mais barato, devolver resposta com recomendação e rotular qualquer código como descartável — sem design completo, plano ou implementação.",
-      "result_format": "Resposta curta com recomendação, sem arquivos de plano ou código permanente."
+      "result_format": "Resultado do workflow de deploy, sem gerar flow por iniciativa própria."
     }
   ]
 }

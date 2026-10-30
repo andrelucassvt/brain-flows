@@ -1,35 +1,32 @@
 # Brain Flows
 
-A workflow for turning software changes into a clear, documented process that is easy to resume.
+Living documentation of how each feature works, so the agent understands the project before changing code.
 
-Brain Flows helps the agent understand the project before changing code, document how each feature works, validate the solution with you, create a plan, and execute it one step at a time.
-
-<p align="center">
-  <img src="docs/assets/brain-flows-workflow-v2-loop-clear.png" alt="Brain Flows journey: map, understand, approve, plan, and execute" width="50%">
-</p>
+Brain Flows maps your project and its features into Markdown files in `docs/flow/` and writes a rule into `AGENTS.md` that makes any agent read those files before a task and keep them updated after it. No extra skill is needed to consume the documentation — the instruction lives where every agent already looks.
 
 ## Why use it?
 
-For larger changes, it is common to start implementing too early and later discover that an important rule, dependency, or file was overlooked. Brain Flows reduces this risk by keeping context and progress in documents versioned alongside the code.
+Agents start each task without memory of how the project fits together. They either reread large parts of the codebase or miss an important rule, dependency, or file. Flows are a versioned snapshot of each feature's real path through the code, so the agent can find the relevant context by reading a one-line summary per file.
 
 In practice, it helps you:
 
 - understand a project without rereading the entire codebase for every task;
 - document the complete path of a feature;
-- discuss and approve the solution before implementation;
-- break the change into small, verifiable steps;
-- resume work from the last completed step;
-- keep documentation aligned with the code.
+- keep documentation aligned with the code, because the agent updates the affected flow as part of the change.
 
-## How the workflow works
-
-The process consists of an initial setup and a cycle used for each change.
+## How it works
 
 ### 1. Understand the project with `flow-init`
 
 Use it once when you begin working on a project that does not yet have any flows.
 
-`flow-init` analyzes the repository's actual structure and creates `docs/flow/project-structure.md` with the stack, architecture, modules, features, and configurations it finds. It can also generate individual flows or a list of suggestions to document later. When subagents are available, it can generate one feature flow per subagent in parallel; without them, it falls back to sequential generation.
+`flow-init` analyzes the repository's actual structure and creates `docs/flow/project-structure.md` with the stack, architecture, modules, features, and configurations it finds. It can also generate individual flows or a list of suggestions to document later. When subagents are available, it generates one feature flow per subagent in parallel; without them, it falls back to sequential generation.
+
+Finally, it writes `AGENTS.md` (and a `CLAUDE.md` containing `@AGENTS.md`) with a **flow documentation block** that tells the agent to:
+
+- read the `**Resumo:**` line of each file in `docs/flow/` before implementing or debugging, and open the relevant ones;
+- update the flow of any documented feature it changes, in the same piece of work;
+- invoke the `flow` skill to document a new feature that has no flow.
 
 ```text
 Use flow-init to map this project.
@@ -51,95 +48,26 @@ The `flow` skill follows the actual path through the code—for example, from th
 Map the login flow for this project.
 ```
 
-### 3. Understand the change with `brainstorming`
-
-Before implementing a creative or structural change, `brainstorming` clarifies the goal, reads the related flows, and compares possible solutions.
-
-The result is a clearly explained design proposal. Implementation only moves forward after your approval. On approval it emits a compact **handoff block**—the approved decision, discarded alternatives, change type, key files, and affected flows—so the design survives into the next step even if the conversation context is compacted.
-
-```text
-Use brainstorming to explore adding social login.
-```
-
-### 4. Create the plan with `writing-plan`
-
-After the design is approved, `writing-plan` turns the proposal into an actionable file inside `docs/plan/`. Changes estimated at up to two phases use a short template; larger plans use the complete or multi-part format.
-
-The plan records:
-
-- the goal and context;
-- the **design of origin** (the approved decision and discarded alternatives, absorbed from the brainstorming handoff), so the plan is self-contained;
-- files that will be changed;
-- phases and checkboxes;
-- verification steps and success criteria;
-- risks and rollback strategy;
-- related flows that will need to be updated.
-
-```text
-Create a plan to implement the approved design.
-```
-
-### 5. Execute with `executing-plan`
-
-`executing-plan` reviews the plan against the current state of the repository and executes one task at a time.
-
-It uses the plan's **design of origin** as the boundary for handling code drift: a fix that reintroduces a discarded alternative is treated as a new decision that needs your approval, not a mechanical correction. Each checkbox is marked only after the corresponding verification. For Logic changes or plans with three or more phases, an independent reviewer is used when subagents are available; otherwise the thread applies the same review directly. If the work is interrupted, execution can resume from the first pending item. At the end, affected flows are updated—and linked back to the plan—whenever the documented structure or behavior has changed.
-
-```text
-Execute the social login plan.
-```
-
-### Ciclo autônomo com `brain-goal`
-
-`brain-goal` é um agente local para Claude Code, OpenCode e Codex. Use-o quando quiser delegar **o ciclo completo**: ele executa `brainstorming → writing-plan → executing-plan`, escolhe e registra o design, salva o plano e implementa sem pedir aprovação entre essas etapas. As cinco skills continuam disponíveis separadamente para o fluxo com aprovação humana.
-
-Cada definição nativa contém o procedimento inteiro: `.claude/agents/brain-goal.md`, `.opencode/agents/brain-goal.md` e `.codex/agents/brain-goal.toml`. Os arquivos são gerados de `agents/brain-goal.md` por `bash package-agent.sh`, sem dependência entre plataformas no projeto consumidor. `./sync-brain.sh` instala os três; a instalação do plugin, sozinha, instala apenas as skills. O agente respeita as permissões da sessão e não autoriza push, deploy, merge ou outras ações externas por conta própria. No Codex, `/goal` pode manter o trabalho ativo, mas não substitui esse procedimento nem amplia permissões.
-
-```text
-Claude Code: @brain-goal Implemente esta mudança do design à verificação com autonomia.
-OpenCode:    @brain-goal Implemente esta mudança do design à verificação com autonomia.
-Codex:       Delegue ao agente brain-goal esta mudança completa, do design à verificação.
-```
-
-O par existente `brain-agent-loop` / `brain-agent-loop-exec` continua como alternativa local do Claude Code para o fluxo que também tenta abrir uma Pull Request.
-
 ## Overview
 
 ```text
-Project setup
-flow-init ──> project-structure.md ──> feature flows
-
-Change cycle
-brainstorming ──> approval ──> writing-plan ──> executing-plan ──> updated flow
-             (handoff)      (design of origin)   (defends design,
-                                                   links flow back)
+flow-init ──> docs/flow/project-structure.md ──> feature flows (flow)
+          └─> AGENTS.md flow block ──> every task: read summaries → work → update flow
 ```
-
-Each arrow is an explicit handoff: the approved design travels forward as a handoff block, gets recorded inside the plan as its "design of origin", and is defended during execution—so no step depends on conversation history that may have been compacted.
-
-The Markdown files serve as the process's shared memory:
 
 ```text
 docs/
-├── flow/
-│   ├── project-structure.md
-│   └── login.md
-└── plan/
-    └── login-social.md
+└── flow/
+    ├── project-structure.md
+    └── login.md
 ```
 
 ## Which skill should I use?
 
 | When you need to... | Use |
 |---|---|
-| Map the entire project for the first time | `flow-init` |
-| Understand or document an existing feature | `flow` |
-| Explore a change and decide how to implement it | `brainstorming` |
-| Turn an approved design into actionable steps | `writing-plan` |
-| Implement or resume an existing plan | `executing-plan` |
-| Delegar o ciclo completo com decisões de design autônomas | agente local `brain-goal` (Claude Code, OpenCode, Codex) |
-
-You do not need to run every skill for every task. A small mechanical fix can be made directly, while a larger feature benefits from the full cycle.
+| Map the entire project for the first time and set up `AGENTS.md` | `flow-init` |
+| Understand or document a single feature | `flow` |
 
 ## Installation in Claude Code
 
@@ -149,7 +77,7 @@ You do not need to run every skill for every task. A small mechanical fix can be
 /reload-plugins
 ```
 
-Invoke the skills with `/brain-flows:brainstorming`, `/brain-flows:flow`, `/brain-flows:flow-init`, `/brain-flows:writing-plan`, or `/brain-flows:executing-plan`.
+Invoke the skills with `/brain-flows:flow-init` or `/brain-flows:flow`.
 
 ## Installation in Codex
 
@@ -159,15 +87,17 @@ codex plugin marketplace add andrelucassvt/brain-flows
 
 In the Codex CLI or IDE, type `$` to select a skill or explicitly mention its name in the prompt. In the app, open the Plugins directory, select the **Brain Flows** marketplace, and install the **Brain Flows** plugin.
 
-Para instalar também o agente `brain-goal` nos três clientes, copie `sync-brain.sh` para a raiz do projeto consumidor e execute `./sync-brain.sh`.
-
 ## Instalação no OpenCode
 
-Execute `./sync-brain.sh` na raiz do projeto consumidor. O OpenCode descobre as skills em `.claude/skills/` ou `.agents/skills/` e o agente local em `.opencode/agents/brain-goal.md`. Invoque o agente com `@brain-goal` e um pedido explícito de ciclo completo.
+Execute `./sync-brain.sh` na raiz do projeto consumidor. O OpenCode descobre as skills em `.claude/skills/` ou `.agents/skills/`.
+
+## Upgrading from 2.x
+
+Version 3.0.0 removes the `brainstorming`, `writing-plan`, and `executing-plan` skills and the local agents `brain-agent-loop`, `brain-agent-loop-exec`, and `brain-goal`. Running `./sync-brain.sh` deletes those skills from `.claude/skills/` and `.agents/skills/` and those agent files from `.claude/agents/`, `.opencode/agents/`, and `.codex/agents/`. Existing plans in `docs/plan/` are left untouched. To get the new flow block into an existing `AGENTS.md`, run `flow-init` again or copy the block from `flow-init/references/guide-project-instructions.md`.
 
 ## Development and packaging
 
-The default source repository is `https://github.com/andrelucassvt/brain-flows`, on the `main` branch. Synchronization reads the skills from `plugins/brain-flows/skills/` and copies only the five Brain Flows skills to `.claude/skills/` and `.agents/skills/`, plus local agents from `.claude/agents/`, `.opencode/agents/`, and `.codex/agents/`; `package-brain.sh` also updates `.github/skills/`.
+The default source repository is `https://github.com/andrelucassvt/brain-flows`, on the `main` branch. Synchronization reads the skills from `plugins/brain-flows/skills/` and copies only the two Brain Flows skills to `.claude/skills/` and `.agents/skills/`; `package-brain.sh` also updates `.github/skills/`.
 
 ```bash
 ./sync-brain.sh
@@ -185,13 +115,7 @@ To recreate `plugins/brain-flows/skills/` from `.claude/skills/`, run:
 ./package-brain.sh
 ```
 
-Ao editar o procedimento do agente, gere novamente as três definições nativas:
-
-```bash
-bash package-agent.sh
-```
-
-Before a release, keep the same version in both `plugin.json` files, run the platform validators, and record the change in `CHANGELOG.md`.
+Before a release, bump the version with `./bump-brain.sh <version>`, run the platform validators, and record the change in `CHANGELOG.md`.
 
 ### Local validation
 

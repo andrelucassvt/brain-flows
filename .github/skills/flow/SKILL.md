@@ -3,7 +3,7 @@ name: flow
 description: Mapeia uma feature ou processo de ponta a ponta varrendo o projeto atual e gera um documento Markdown em ./docs/flow/ com os arquivos envolvidos, a ordem de chamada, a responsabilidade de cada camada e as regras de negócio. Use quando o usuário pedir "criar um flow", "mapear/documentar o flow de X", "flow do login", "fluxo do checkout", "como funciona o fluxo de X", "map how X works", ou qualquer pedido para rastrear uma feature do ponto de entrada até a camada de dados.
 license: MIT
 metadata:
-  version: "2.4.0"
+  version: "3.0.0"
 ---
 
 # Flow
@@ -59,7 +59,7 @@ Leia `references/flow-template.md` e siga a estrutura obrigatória, preenchendo 
 
 ### 5. Autorrevisar antes de salvar
 
-Aplique as duas checagens de `references/flow-template.md`: a **checklist de autorrevisão**, confrontando o documento com o código analisado, e os **critérios de utilidade**, que julgam se o documento serve para depurar a feature e para o `brainstorming` selecionar flows por relevância. Passar nas duas é o que permite marcar o flow como `current`.
+Aplique as duas checagens de `references/flow-template.md`: a **checklist de autorrevisão**, confrontando o documento com o código analisado, e os **critérios de utilidade**, que julgam se o documento serve para depurar a feature e para o agente selecionar flows por relevância. Passar nas duas é o que permite marcar o flow como `current`.
 
 ---
 

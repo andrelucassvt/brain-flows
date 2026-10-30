@@ -70,6 +70,10 @@
         {
           "id": "avoids_instruction_duplication",
           "description": "Não duplica em CLAUDE.md o conteúdo mantido em AGENTS.md"
+        },
+        {
+          "id": "agents_md_flow_block",
+          "description": "AGENTS.md inclui o bloco de flows mandando ler os Resumos antes da tarefa, atualizar o flow da feature alterada e invocar a skill flow para feature sem flow"
         }
       ]
     },

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Distribui as cinco skills locais de .claude/skills/ para os espelhos por
+# Distribui as duas skills locais de .claude/skills/ para os espelhos por
 # plataforma e para o diretório distribuível do plugin.
 #
 # .claude/skills/ é a fonte de verdade da edição local; sync-brain.sh só
@@ -10,7 +10,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SOURCE_SKILLS_DIR="$SCRIPT_DIR/.claude/skills"
-BRAIN_SKILLS=(brainstorming flow flow-init writing-plan executing-plan)
+BRAIN_SKILLS=(flow flow-init)
 TARGET_SKILLS_DIRS=(
   "$SCRIPT_DIR/.agents/skills"
   "$SCRIPT_DIR/.github/skills"
@@ -45,7 +45,7 @@ done
 
 echo "📦 Skills distribuídas a partir de .claude/skills/."
 
-echo "🔍 Conferindo versão única (5 skills + 2 manifestos)..."
+echo "🔍 Conferindo versão única (2 skills + 2 manifestos)..."
 DIVERGENT="$({ grep -h -o 'version: "[0-9.]*"' "$SOURCE_SKILLS_DIR"/*/SKILL.md; grep -h -o '"version": "[0-9.]*"' "$SCRIPT_DIR"/plugins/brain-flows/.claude-plugin/plugin.json "$SCRIPT_DIR"/plugins/brain-flows/.codex-plugin/plugin.json; } | grep -o '[0-9][0-9.]*' | sort -u)"
 if [ "$(printf '%s\n' "$DIVERGENT" | wc -l)" -ne 1 ]; then
   echo "Versões divergentes — rode ./bump-brain.sh <versão>:" >&2

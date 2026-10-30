@@ -1,7 +1,7 @@
 {
   "name": "brain-flows",
-  "version": "2.4.0",
-  "description": "Brainstorming, documentação de flows, planejamento e execução estruturada de mudanças.",
+  "version": "3.0.0",
+  "description": "Documentação de flows de features e do mapa do projeto, referenciada no AGENTS.md para orientar agentes.",
   "author": {
     "name": "André Salvador"
   },
@@ -9,16 +9,16 @@
   "repository": "https://github.com/andrelucassvt/brain-flows",
   "license": "MIT",
   "keywords": [
-    "brainstorming",
-    "planning",
     "documentation",
+    "flows",
+    "agents-md",
     "workflow"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Brain Flows",
-    "shortDescription": "Planeje, documente e execute mudanças com rastreabilidade.",
-    "longDescription": "Workflow integrado para explorar mudanças, documentar features, criar planos e executar a implementação com progresso rastreável.",
+    "shortDescription": "Documente como cada feature funciona, de ponta a ponta.",
+    "longDescription": "Mapeia o projeto e as features em docs/flow/ e registra no AGENTS.md a regra para o agente consultar e atualizar esses flows em toda tarefa.",
     "developerName": "André Salvador",
     "category": "Developer Tools",
     "capabilities": [
@@ -29,9 +29,8 @@
     "privacyPolicyURL": "https://github.com/andrelucassvt/brain-flows/blob/main/PRIVACY.md",
     "termsOfServiceURL": "https://github.com/andrelucassvt/brain-flows/blob/main/TERMS.md",
     "defaultPrompt": [
-      "Use brainstorming para explorar o design desta feature.",
-      "Mapeie o fluxo desta funcionalidade de ponta a ponta.",
-      "Crie um plano de implementação para esta mudança."
+      "Use flow-init para mapear este projeto.",
+      "Mapeie o fluxo desta funcionalidade de ponta a ponta."
     ]
   }
 }

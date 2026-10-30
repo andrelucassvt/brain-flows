@@ -2,25 +2,19 @@
 
 > Guia verificado em 10 de julho de 2026.
 
-Este documento descreve como empacotar e distribuir as cinco skills sincronizadas por `sync-brain.sh`:
+Este documento descreve como empacotar e distribuir as duas skills sincronizadas por `sync-brain.sh`:
 
-- `brainstorming`
 - `flow`
 - `flow-init`
-- `writing-plan`
-- `executing-plan`
 
 O arquivo `docs/flow/sync-brain.md` documenta a sincronização, mas não é o conteúdo que deve ser publicado. A fonte editável continua sendo `.claude/skills/<skill>/`. Os diretórios `.github/skills/` e `.agents/skills/` são espelhos e não devem ser editados diretamente.
 
 ## Estratégia recomendada
 
-Publique as cinco skills juntas em um plugin chamado `brain-flows`. Elas formam um único processo:
+Publique as duas skills juntas em um plugin chamado `brain-flows`. Elas formam um único processo:
 
-1. `brainstorming` explora a mudança e define o design.
-2. `writing-plan` transforma o design em um plano rastreável.
-3. `executing-plan` implementa e acompanha o plano.
-4. `flow` documenta uma feature de ponta a ponta.
-5. `flow-init` inicializa a documentação estrutural e o inventário de flows.
+1. `flow-init` inicializa a documentação estrutural, o inventário de flows e o `AGENTS.md` que faz o agente consultar e atualizar esses flows.
+2. `flow` documenta uma feature de ponta a ponta.
 
 Use um repositório público de distribuição, como `andrelucassvt/brain-flows`. Isso evita expor partes desnecessárias do hub privado e permite controlar versões, licença, documentação e releases do plugin.
 
@@ -30,15 +24,7 @@ O mesmo diretório `skills/` pode ser consumido pelo Claude Code e pelo Codex. C
 
 Antes de empacotar, ajuste os arquivos originais em `.claude/skills/` e execute o sync para atualizar os espelhos.
 
-### 1.1 Remover caminhos exclusivos do Claude
-
-`brainstorming/SKILL.md` procura skills expert somente em `.claude/skills/*-expert`. Torne essa busca independente de plataforma ou considere, na ordem disponível:
-
-- `.claude/skills/*-expert`
-- `.agents/skills/*-expert`
-- o catálogo de skills exposto pelo próprio agente
-
-### 1.2 Tratar o arquivo de instruções da plataforma
+### 1.1 Tratar o arquivo de instruções da plataforma
 
 `flow-init/SKILL.md` usa uma fonte canônica compartilhada pelas duas plataformas:
 
@@ -49,9 +35,9 @@ Antes de empacotar, ajuste os arquivos originais em `.claude/skills/` e execute 
 
 O guia `flow-init/references/guide-project-instructions.md` documenta essa estrutura e exige linguagem neutra no `AGENTS.md`, pois seu conteúdo também será carregado pelo Claude Code.
 
-### 1.3 Usar nomes neutros nas instruções internas
+### 1.2 Usar nomes neutros nas instruções internas
 
-Evite tratar `/flow`, `/writing-plan` e comandos semelhantes como sintaxe universal. Prefira frases como:
+Evite tratar `/flow`, `/flow-init` e comandos semelhantes como sintaxe universal. Prefira frases como:
 
 > Invoque a skill `flow` para criar ou atualizar o documento.
 
@@ -78,29 +64,21 @@ brain-flows/
 │       ├── .codex-plugin/
 │       │   └── plugin.json
 │       └── skills/
-│           ├── brainstorming/
-│           │   ├── SKILL.md
-│           │   └── evals/
 │           ├── flow/
-│           │   ├── SKILL.md
-│           │   └── evals/
-│           ├── flow-init/
 │           │   ├── SKILL.md
 │           │   ├── evals/
 │           │   └── references/
-│           ├── writing-plan/
-│           │   ├── SKILL.md
-│           │   └── evals/
-│           └── executing-plan/
+│           └── flow-init/
 │               ├── SKILL.md
-│               └── evals/
+│               ├── evals/
+│               └── references/
 ├── README.md
 └── LICENSE
 ```
 
 Não mantenha essas cópias manualmente. Crie um script de empacotamento ou uma automação que execute `rsync -a --delete` da fonte `.claude/skills/<skill>/` para `plugins/brain-flows/skills/<skill>/`.
 
-O script deve copiar somente as cinco skills de `BRAIN_SKILLS`. Assim, `.claude/skills/` permanece como fonte de verdade e o repositório público vira apenas o artefato distribuível.
+O script deve copiar somente as duas skills de `BRAIN_SKILLS`. Assim, `.claude/skills/` permanece como fonte de verdade e o repositório público vira apenas o artefato distribuível.
 
 ## 3. Criar o plugin do Claude Code
 
@@ -109,7 +87,7 @@ Crie `plugins/brain-flows/.claude-plugin/plugin.json`:
 ```json
 {
   "name": "brain-flows",
-  "description": "Brainstorming, documentação de flows, planejamento e execução estruturada de mudanças.",
+  "description": "Documentação de flows de features e do mapa do projeto, referenciada no AGENTS.md para orientar agentes.",
   "version": "1.0.0",
   "author": {
     "name": "André Salvador"
@@ -137,7 +115,7 @@ Crie `.claude-plugin/marketplace.json` na raiz do repositório:
     {
       "name": "brain-flows",
       "source": "./plugins/brain-flows",
-      "description": "Workflow de brainstorming, flows, planejamento e execução.",
+      "description": "Documentação de flows de features e mapa do projeto para orientar agentes.",
       "category": "Development"
     }
   ]
@@ -166,11 +144,8 @@ Para testar uma cópia local:
 Teste pelo menos estas invocações:
 
 ```text
-/brain-flows:brainstorming
 /brain-flows:flow
 /brain-flows:flow-init
-/brain-flows:writing-plan
-/brain-flows:executing-plan
 ```
 
 Depois de publicar o repositório no GitHub, o usuário poderá instalar com:
@@ -214,7 +189,7 @@ Crie `plugins/brain-flows/.codex-plugin/plugin.json`:
 {
   "name": "brain-flows",
   "version": "1.0.0",
-  "description": "Brainstorming, documentação de flows, planejamento e execução estruturada de mudanças.",
+  "description": "Documentação de flows de features e do mapa do projeto, referenciada no AGENTS.md para orientar agentes.",
   "author": {
     "name": "André Salvador"
   },
@@ -222,16 +197,16 @@ Crie `plugins/brain-flows/.codex-plugin/plugin.json`:
   "repository": "https://github.com/andrelucassvt/brain-flows",
   "license": "MIT",
   "keywords": [
-    "brainstorming",
-    "planning",
     "documentation",
+    "flows",
+    "agents-md",
     "workflow"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Brain Flows",
-    "shortDescription": "Planeje, documente e execute mudanças com rastreabilidade.",
-    "longDescription": "Workflow integrado para explorar mudanças, documentar features, criar planos e executar a implementação com progresso rastreável.",
+    "shortDescription": "Documente como cada feature funciona, de ponta a ponta.",
+    "longDescription": "Mapeia o projeto e as features em docs/flow/ e registra no AGENTS.md a regra para o agente consultar e atualizar esses flows em toda tarefa.",
     "developerName": "André Salvador",
     "category": "Developer Tools",
     "capabilities": [
@@ -239,9 +214,8 @@ Crie `plugins/brain-flows/.codex-plugin/plugin.json`:
       "Write"
     ],
     "defaultPrompt": [
-      "Use brainstorming para explorar o design desta feature.",
-      "Mapeie o fluxo desta funcionalidade de ponta a ponta.",
-      "Crie um plano de implementação para esta mudança."
+      "Use flow-init para mapear este projeto.",
+      "Mapeie o fluxo desta funcionalidade de ponta a ponta."
     ]
   }
 }
@@ -317,7 +291,7 @@ O Codex aceita plugins somente de skills, sem exigir MCP. Para fazer a submissã
    - termos de serviço;
    - países ou regiões disponíveis;
    - notas da versão.
-5. Gere o bundle ou ZIP final preservando a árvore das cinco skills.
+5. Gere o bundle ou ZIP final preservando a árvore das duas skills.
 6. Prepare starter prompts que demonstrem os principais workflows.
 7. Prepare exatamente cinco testes positivos e três testes negativos, cada um com prompt, comportamento esperado e formato do resultado.
 8. Abra o [portal de submissão de plugins da OpenAI](https://platform.openai.com/apps).
@@ -328,7 +302,7 @@ O Codex aceita plugins somente de skills, sem exigir MCP. Para fazer a submissã
 
 Depois da publicação, o plugin aparece no diretório universal de plugins disponível no ChatGPT e no Codex.
 
-Os arquivos `evals/evals.json` já existentes nas cinco skills podem servir de ponto de partida para os cinco casos positivos e três negativos exigidos. Adapte-os para que revisores externos consigam executar os cenários sem conhecimento interno do repositório.
+Os arquivos `evals/evals.json` já existentes nas duas skills e `submission/evals.json` podem servir de ponto de partida para os cinco casos positivos e três negativos exigidos. Adapte-os para que revisores externos consigam executar os cenários sem conhecimento interno do repositório.
 
 Referências oficiais:
 
@@ -352,7 +326,7 @@ Adote uma versão única para os manifests do Claude e do Codex:
 
 ## Checklist final
 
-- [ ] As cinco skills foram revisadas para Claude Code e Codex.
+- [ ] As duas skills foram revisadas para Claude Code e Codex.
 - [ ] `.claude/skills/` continua sendo a única fonte editável.
 - [ ] O pacote público é gerado automaticamente, não mantido por cópia manual.
 - [ ] O plugin não referencia arquivos fora de seu próprio diretório.
@@ -360,7 +334,7 @@ Adote uma versão única para os manifests do Claude e do Codex:
 - [ ] Os dois marketplaces apontam para `./plugins/brain-flows`.
 - [ ] `README.md`, licença, suporte, privacidade e termos estão publicados.
 - [ ] O marketplace e o plugin do Claude passam em `claude plugin validate`.
-- [ ] As cinco skills aparecem e podem ser invocadas no Claude Code.
-- [ ] As cinco skills aparecem no Codex/ChatGPT desktop.
+- [ ] As duas skills aparecem e podem ser invocadas no Claude Code.
+- [ ] As duas skills aparecem no Codex/ChatGPT desktop.
 - [ ] Existem cinco testes positivos e três negativos reproduzíveis.
 - [ ] O repositório público não contém credenciais, dados internos ou arquivos desnecessários.
