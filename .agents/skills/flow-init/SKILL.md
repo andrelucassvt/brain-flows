@@ -55,7 +55,7 @@ Exiba `Features detectadas: [feature-1], [feature-2], ...` e informe que `./docs
 
 ### Passo 4a — Se SIM: criar flows individuais
 
-Se houver subagentes, despache um por feature detectada, em paralelo; cada um invoca `flow` para sua feature e salva seu próprio `docs/flow/<feature>.md`, sem sobreposição de arquivos. A thread recebe caminho + `status` de cada um e lista o resultado. Sem subagentes, gere sequencialmente como antes. Em ambos os modos, cada flow segue exatamente o template/processo de `flow`, referencia só arquivos reais e passa pelas duas checagens dessa skill. Ao final, informe quantidade e caminhos.
+Se houver subagentes, delegue em paralelo as features cujos arquivos não se sobrepõem e que são grandes o bastante para compensar a leitura inicial do subagente; documente você mesmo as pequenas ou as que compartilham arquivos. Cada subagente recebe a feature, os arquivos do Passo 1 que a compõem e o caminho `docs/flow/<feature>.md`, invoca `flow`, salva só esse arquivo e devolve caminho + `status`; a thread lista o resultado. Sem subagentes, gere um flow por vez. Em ambos os modos, cada flow segue exatamente o template/processo de `flow`, referencia só arquivos reais e passa pelas duas checagens dessa skill. Ao final, informe quantidade e caminhos.
 
 ### Passo 4b — Se NÃO: criar `docs/flow/flow-suggestions.md`
 
@@ -70,13 +70,11 @@ Após criar os flows, use esta estrutura em qualquer plataforma:
 - **`AGENTS.md` é o arquivo canônico:** concentra as instruções completas e compartilhadas do projeto.
 - **`CLAUDE.md` é a ponte para o Claude Code:** importa o arquivo canônico com `@AGENTS.md`.
 
-Antes de substituir arquivos, leia os existentes e preserve instruções válidas e específicas. Como `AGENTS.md` é compartilhado, use linguagem neutra como "invoque a skill `flow`", sem `/brain-flows:flow` ou `$flow`.
+Antes de substituir arquivos, leia os existentes. As regras de preservação e de linguagem neutra estão no guia.
 
 **5a — Guia:** leia `references/guide-project-instructions.md` e aplique instruções específicas, acionáveis e sem redundância.
 
 **5b — `AGENTS.md`:** gere pelo template enxuto (seção 4), usando o Passo 1, anexando os blocos obrigatórios (4.1) e aplicando o checklist (7).
-
-Não invente seções — inclua apenas o que sabe de fato. Migre instruções anteriores válidas e específicas; descarte as genéricas.
 
 **5c — Ponte:** crie ou valide `CLAUDE.md` conforme a seção 2 de `references/guide-project-instructions.md`.
 
@@ -94,7 +92,7 @@ Flows do Passo 4a também passam pela checklist de autorrevisão e pelos critér
 
 ## Regras de Qualidade
 
-**Regras:** documente apenas o que existe, use o vocabulário real, liste features como módulos distintos, preserve datas e sinalize `source_state: dirty` em alterações locais. Não modifique código: apenas flows, `AGENTS.md` e a ponte `CLAUDE.md`.
+**Regras:** liste features como módulos distintos. Não modifique código: apenas flows, `AGENTS.md` e a ponte `CLAUDE.md`.
 
 ---
 

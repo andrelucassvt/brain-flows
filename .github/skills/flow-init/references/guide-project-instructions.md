@@ -42,24 +42,11 @@ Quando `CLAUDE.md` não existir, seu conteúdo deve ser exatamente:
 - Um symlink existente de `CLAUDE.md` para `AGENTS.md` também é válido e não precisa ser substituído.
 - Se `CLAUDE.md` existir sem o import, não o sobrescreva silenciosamente. Migre regras compartilháveis para `AGENTS.md`, preserve regras exclusivas abaixo do import e peça confirmação antes da reescrita.
 
-Leia os arquivos existentes antes de reescrevê-los. Migre instruções específicas e ainda válidas; descarte duplicações e regras desatualizadas. Como `AGENTS.md` será lido pelas duas plataformas, mantenha nele somente linguagem e convenções compatíveis com ambas.
+Leia os arquivos existentes antes de reescrevê-los. Migre instruções específicas e ainda válidas; descarte duplicações e regras desatualizadas.
 
 ## 3. Estrutura recomendada
 
-Adapte esta estrutura ao que foi confirmado no repositório:
-
-```markdown
-# [Nome do Projeto]
-
-[Uma frase descrevendo o projeto, stack principal e ambientes atendidos]
-
-## Stack e arquitetura
-## Estrutura do projeto
-## Comandos essenciais
-## Convenções
-## Workflow e gotchas
-## Não fazer
-```
+A estrutura é a do template enxuto da seção 4, adaptada ao que foi confirmado no repositório. As subseções abaixo mostram o nível de especificidade esperado em cada seção; os exemplos são ilustrativos, de projetos fictícios em stacks diferentes, e não devem ser copiados.
 
 ### 3.1 Cabeçalho
 
@@ -201,7 +188,7 @@ Após implementar, não execute o projeto para validar o resultado (rodar o app,
 - Não pergunte se deve executar o projeto — só faça isso se o usuário pedir explicitamente
 ```
 
-Estes blocos são a definição canônica no projeto de destino: com eles no `AGENTS.md`, o agente consulta e mantém os flows em toda tarefa sem depender de skill, e a regra de teste funcional não é repetida a cada invocação.
+Estes blocos são a definição canônica no projeto de destino: com eles no `AGENTS.md`, o agente consulta e mantém os flows em toda tarefa sem depender de skill e segue a regra de teste funcional sem que cada skill precise repeti-la.
 
 ## 5. Hierarquia e disclosure progressivo
 
@@ -209,7 +196,7 @@ O arquivo na raiz contém stack, comandos, convenções universais e riscos crí
 
 Skills guardam workflows especializados ativados apenas quando relevantes. Não duplique o corpo de uma skill no arquivo raiz; indique quando invocá-la.
 
-A sintaxe de invocação varia entre plataformas. Como `AGENTS.md` também é importado pelo Claude Code, use nele uma formulação neutra como “invoque a skill `flow`”. Se uma instrução exclusiva do Claude Code for indispensável, coloque-a em `CLAUDE.md` abaixo de `@AGENTS.md`.
+A sintaxe de invocação varia entre plataformas. Como `AGENTS.md` também é importado pelo Claude Code, use nele uma formulação neutra como “invoque a skill `flow`”, sem `/brain-flows:flow`, comandos `/plugin` ou `$flow`. Se uma instrução exclusiva do Claude Code for indispensável, coloque-a em `CLAUDE.md` abaixo de `@AGENTS.md`.
 
 ## 6. Anti-padrões
 
@@ -218,14 +205,6 @@ A sintaxe de invocação varia entre plataformas. Como `AGENTS.md` também é im
 **Tudo no arquivo raiz.** Mova regras restritas a um módulo para contexto local ou skills.
 
 **Documentar o óbvio.** Não copie integralmente dependências ou estrutura que o agente obtém dos manifestos.
-
-**Instruções contraditórias.** Audite arquivos raiz, subdiretórios e skills para não impor padrões incompatíveis.
-
-**Misturar plataformas.** Não coloque comandos `/plugin` do Claude nem sintaxes `$skill` do Codex no `AGENTS.md` compartilhado. Prefira linguagem neutra; mantenha instruções exclusivas do Claude Code abaixo do import em `CLAUDE.md`.
-
-**Duplicar instruções na ponte.** Não copie para `CLAUDE.md` o conteúdo já mantido em `AGENTS.md`; o import resolve o compartilhamento.
-
-**Esquecer de versionar.** O arquivo de instruções faz parte do projeto e deve ser revisável como o código.
 
 ## 7. Checklist final
 

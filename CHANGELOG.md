@@ -2,6 +2,14 @@
 
 Todas as mudanças relevantes deste projeto serão registradas aqui.
 
+## Não lançado
+
+### Alterado
+
+- `flow-init`, Passo 4a: a delegação deixa de ser um subagente por feature. Features independentes e grandes o bastante vão a subagentes em paralelo, e as pequenas ou que compartilham arquivos são documentadas diretamente. Eval 5 atualizado.
+- `flow-init`, guia de instruções: a seção 3 deixa de trazer um segundo template de `AGENTS.md` com cabeçalhos divergentes e aponta para o template enxuto da seção 4. Os exemplos passam a ser marcados como ilustrativos.
+- `flow-init`: regras repetidas entre `SKILL.md` e o guia ficam em um único lugar. Linguagem neutra fica no §5 do guia (com os exemplos `/brain-flows:flow`, `/plugin` e `$flow`), preservação de instruções no §2, e datas e `source_state` no template. Removidos o anti-padrão "Esquecer de versionar" e frases relativas a versões anteriores ("como antes", "não é repetida a cada invocação").
+
 ## 3.0.0 — 2026-10-30
 
 Brain Flows passa a ser só documentação de flows. O ciclo de skills de processo ficou datado diante dos modelos atuais; o que permanece é o mapa do projeto e dos fluxos, consumido pelo agente via `AGENTS.md`.
