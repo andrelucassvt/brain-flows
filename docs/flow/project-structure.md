@@ -1,8 +1,8 @@
 ---
 generated_at: 2026-07-22
-source_commit: a061589
-source_state: dirty
-verified_at: 2026-10-30
+source_commit: 420d38b
+source_state: clean
+verified_at: 2026-12-19
 status: current
 ---
 
@@ -52,8 +52,8 @@ Neste projeto, cada "feature" é uma skill ou um script de distribuição.
 
 | Feature | Caminho principal | Descrição resumida |
 |---------|------------------|-------------------|
-| Skill `flow-init` | `.claude/skills/flow-init/` | Varre o projeto, cria `docs/flow/project-structure.md` e flows opcionais (em paralelo quando há subagentes) e gera `AGENTS.md`/`CLAUDE.md` pelo guia de `references/` |
-| Skill `flow` | `.claude/skills/flow/` | Mapeia uma feature de ponta a ponta, delegando a varredura somente-leitura quando possível, e gera `docs/flow/<nome>.md` |
+| Skill `flow-init` | `.claude/skills/flow-init/` | Varre o projeto, cria `docs/flow/project-structure.md` e flows opcionais (features grandes e sem arquivos em comum vão a subagentes em paralelo; as demais são documentadas diretamente) e gera `AGENTS.md`/`CLAUDE.md` pelo guia de `references/` |
+| Skill `flow` | `.claude/skills/flow/` | Mapeia uma feature de ponta a ponta, delegando a varredura a subagente somente-leitura só em fluxos grandes, e gera `docs/flow/<nome>.md` |
 | Sincronização | `sync-brain.sh` | Baixa as skills para dois destinos e remove skills/agentes legados (ver `docs/flow/sync-brain.md`) |
 | Empacotamento | `package-brain.sh` | Distribui `.claude/skills/` para os três destinos e confere versão única |
 | Versionamento | `bump-brain.sh` | Atualiza a versão nos dois `SKILL.md` e nos dois `plugin.json` |

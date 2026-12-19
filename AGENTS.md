@@ -47,7 +47,7 @@ O consumo dos flows não depende de skill. O `flow-init` anexa ao `AGENTS.md` do
 ## Gotchas
 
 - `rsync --delete` nos scripts espelha exatamente: arquivos e skills removidos na fonte somem nos destinos.
-- `sync-brain.sh` se auto-atualiza e reexecuta se detectar uma versão nova no repositório-fonte antes de sincronizar.
+- `sync-brain.sh` se sobrescreve e reexecuta sempre que a cópia no repositório-fonte difere da local — inclusive quando a local tem edições não publicadas. Neste repositório isso, somado ao `rsync --delete`, substitui `sync-brain.sh` e `.claude/skills/` pelo conteúdo de `main`: publique as edições antes de rodá-lo.
 - Neste repositório, `SOURCE_REPO` aponta por padrão para o próprio `brain-flows` (dogfooding).
 - O `.gitignore` ignora `.sync-brain.sh` (com ponto inicial), não o `sync-brain.sh` versionado.
 

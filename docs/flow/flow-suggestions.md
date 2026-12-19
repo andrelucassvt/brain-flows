@@ -1,8 +1,8 @@
 ---
 generated_at: 2026-07-22
-source_commit: a061589
-source_state: dirty
-verified_at: 2026-10-30
+source_commit: 420d38b
+source_state: clean
+verified_at: 2026-12-19
 status: current
 ---
 
@@ -15,13 +15,13 @@ status: current
 
 ### Skill `flow-init`
 **Arquivo a criar:** `docs/flow/flow-init.md`
-**Resumo:** Documenta como a skill varre o repositório, gera `docs/flow/project-structure.md`, delega flows de features em paralelo quando possível (com fallback sequencial), decide entre flows completos ou sugestões e atualiza `AGENTS.md`/`CLAUDE.md` pelo guia.
+**Resumo:** Documenta como a skill varre o repositório, gera `docs/flow/project-structure.md`, decide entre flows completos ou sugestões, delega a subagentes só as features grandes e sem arquivos em comum, e atualiza `AGENTS.md`/`CLAUDE.md` pelo guia.
 
 ---
 
 ### Skill `flow`
 **Arquivo a criar:** `docs/flow/flow.md`
-**Resumo:** Documenta como a skill rastreia uma feature do ponto de entrada à camada de dados, podendo delegar a varredura a subagente somente-leitura com fallback direto, e produz `docs/flow/<nome>.md` com ordem, arquivos e regras de negócio.
+**Resumo:** Documenta como a skill rastreia uma feature do ponto de entrada à camada de dados, fazendo a varredura diretamente e delegando-a a subagente somente-leitura só em fluxos grandes, e produz `docs/flow/<nome>.md` com ordem, arquivos e regras de negócio.
 
 ---
 

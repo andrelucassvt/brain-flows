@@ -1,8 +1,8 @@
 ---
 generated_at: 2026-07-13
-source_commit: a061589
-source_state: dirty
-verified_at: 2026-10-30
+source_commit: 420d38b
+source_state: clean
+verified_at: 2026-12-19
 status: current
 ---
 
@@ -12,7 +12,7 @@ status: current
 
 ## Visão Geral
 
-O repositório consumidor executa `./sync-brain.sh`. O script clona `SOURCE_REPO` na branch `SOURCE_BRANCH` para uma pasta temporária e, se houver uma versão mais nova de si mesmo, copia o script e reinicia antes de distribuir arquivos. Ele valida as duas skills e espelha cada uma para `.claude/skills/` e `.agents/skills/`. Depois apaga, se existirem, as skills e os agentes locais removidos na 3.0.0. Ao final, migra diretórios legados `plan/` e `flow/` para `docs/`.
+O repositório consumidor executa `./sync-brain.sh`. O script clona `SOURCE_REPO` na branch `SOURCE_BRANCH` para uma pasta temporária e, se a cópia clonada de si mesmo diferir da local, sobrescreve a local e reinicia antes de distribuir arquivos. Ele valida as duas skills e espelha cada uma para `.claude/skills/` e `.agents/skills/`. Depois apaga, se existirem, as skills e os agentes locais removidos na 3.0.0. Ao final, migra diretórios legados `plan/` e `flow/` para `docs/`.
 
 ## Passo a Passo
 

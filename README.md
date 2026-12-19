@@ -36,7 +36,7 @@ Use flow-init to map this project.
 
 A flow is a snapshot of how a feature works from end to end.
 
-The `flow` skill follows the actual path through the code—for example, from the UI to state, domain, repository, API, or database—and records it in `docs/flow/<name>.md`. When a read-only subagent is available, it delegates the repository scan and uses the returned map; otherwise it scans directly:
+The `flow` skill follows the actual path through the code—for example, from the UI to state, domain, repository, API, or database—and records it in `docs/flow/<name>.md`. It scans directly, and hands the scan to a read-only subagent only when the flow spans enough layers or files to repay the subagent's start-up reading:
 
 - the execution order;
 - the files and responsibilities involved;

@@ -9,6 +9,9 @@ Todas as mudanças relevantes deste projeto serão registradas aqui.
 - `flow-init`, Passo 4a: a delegação deixa de ser um subagente por feature. Features independentes e grandes o bastante vão a subagentes em paralelo, e as pequenas ou que compartilham arquivos são documentadas diretamente. Eval 5 atualizado.
 - `flow-init`, guia de instruções: a seção 3 deixa de trazer um segundo template de `AGENTS.md` com cabeçalhos divergentes e aponta para o template enxuto da seção 4. Os exemplos passam a ser marcados como ilustrativos.
 - `flow-init`: regras repetidas entre `SKILL.md` e o guia ficam em um único lugar. Linguagem neutra fica no §5 do guia (com os exemplos `/brain-flows:flow`, `/plugin` e `$flow`), preservação de instruções no §2, e datas e `source_state` no template. Removidos o anti-padrão "Esquecer de versionar" e frases relativas a versões anteriores ("como antes", "não é repetida a cada invocação").
+- `flow`, passo 2: a varredura é feita diretamente e só vai a subagente somente-leitura quando o fluxo é grande o bastante para compensar a leitura inicial dele. O resumo final deixa de ter limite de "2–3 linhas" e passa a ser "curto". README atualizado.
+- `AGENTS.md` e `docs/flow/sync-brain.md`: a auto-atualização do `sync-brain.sh` passa a ser descrita como de fato funciona — sobrescreve sempre que a cópia remota difere da local, apagando edições não publicadas.
+- `docs/flow/project-structure.md` e `flow-suggestions.md`: descrições da delegação de `flow` e `flow-init` alinhadas às skills atuais; frontmatter renovado para `420d38b`.
 
 ## 3.0.0 — 2026-10-30
 

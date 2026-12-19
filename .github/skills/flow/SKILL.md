@@ -32,7 +32,7 @@ Se o nome do fluxo for ambíguo no contexto do projeto (ex: dois "checkout" dife
 
 ### 2. Varrer o projeto
 
-Mapeie o código de verdade — não invente arquivos. Se o ambiente oferecer subagente somente-leitura, delegue a varredura com o ponto de entrada, resultado esperado e escopo do passo 1; exija um mapa estruturado com arquivos reais por camada, ordem de chamada, ramificações, regras de negócio com arquivo e testes existentes. A thread escreve o documento a partir do mapa e só relê arquivos para confirmar citações duvidosas. Sem subagente, faça a varredura diretamente.
+Mapeie o código de verdade — não invente arquivos. Faça a varredura diretamente quando o fluxo couber em poucas leituras. Delegue a um subagente somente-leitura só quando o fluxo atravessar muitas camadas ou arquivos, a ponto de compensar a leitura inicial dele: passe o ponto de entrada, o resultado esperado e o escopo do passo 1, e exija um mapa estruturado com arquivos reais por camada, ordem de chamada, ramificações, regras de negócio com arquivo e testes existentes. A thread escreve o documento a partir do mapa e só relê arquivos para confirmar citações duvidosas.
 
 Comece pelo nome do fluxo como termo de busca (ex: `login`, `checkout`, `createUser`) e siga as referências da UI aos dados e dos serviços compartilhados de volta à UI quando relevante.
 
@@ -83,6 +83,6 @@ Aplique as duas checagens de `references/flow-template.md`: a **checklist de aut
 
 ## Após salvar o arquivo
 
-Informe o caminho gerado, o status de verificação e um resumo de 2–3 linhas (camadas atravessadas, arquivos mapeados, observações relevantes). Pergunte se quer detalhar algum passo ou gerar o flow de outra feature.
+Informe o caminho gerado, o status de verificação e um resumo curto (camadas atravessadas, arquivos mapeados, observações relevantes). Pergunte se quer detalhar algum passo ou gerar o flow de outra feature.
 
 Não modifique o código do projeto — esta skill é puramente documental.
