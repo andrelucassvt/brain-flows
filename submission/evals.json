@@ -26,8 +26,8 @@
       "id": "positive-flow-init-suggestions",
       "type": "positive",
       "prompt": "Mapeie este projeto, mas não quero os flows de cada feature agora — só a visão geral e uma lista do que documentar depois.",
-      "expected_behavior": "Invocar flow-init, criar docs/flow/project-structure.md e docs/flow/flow-suggestions.md com as features reais detectadas, sem gerar flows individuais.",
-      "result_format": "Dois arquivos Markdown em docs/flow/ e resumo dos artefatos criados."
+      "expected_behavior": "Invocar flow-init, criar docs/flow/project-structure.md com a tabela de Features como índice (coluna Flow com — nas features reais detectadas), sem gerar flows individuais nem flow-suggestions.md.",
+      "result_format": "docs/flow/project-structure.md com o índice de features e resumo dos artefatos criados."
     },
     {
       "id": "positive-flow-init-agents-md",

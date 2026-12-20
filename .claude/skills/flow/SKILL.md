@@ -10,7 +10,7 @@ metadata:
 
 ## O que esta skill faz
 
-Analisa o repositório atual e gera `./docs/flow/<nome-do-fluxo>.md` mapeando de ponta a ponta como um fluxo (feature, processo ou caso de uso) funciona: quais arquivos participam, em que ordem são acionados, qual a responsabilidade de cada camada e quais regras de negócio existem no código. O objetivo é uma fotografia precisa e navegável, suficiente para entender, depurar ou estender a feature sem redescobrir o caminho lendo o código inteiro.
+Analisa o repositório atual e gera `./docs/flow/<nome-do-fluxo>.md` mapeando de ponta a ponta como um fluxo (feature, processo ou caso de uso) funciona: quais arquivos participam, em que ordem são acionados, qual a responsabilidade de cada camada, quais regras de negócio existem no código e quais testes protegem cada camada. O objetivo é uma fotografia precisa e navegável, suficiente para entender, depurar ou estender a feature sem redescobrir o caminho lendo o código inteiro.
 
 ### Referências
 
@@ -36,7 +36,7 @@ Mapeie o código de verdade — não invente arquivos. Faça a varredura diretam
 
 Comece pelo nome do fluxo como termo de busca (ex: `login`, `checkout`, `createUser`) e siga as referências da UI aos dados e dos serviços compartilhados de volta à UI quando relevante.
 
-Cubra: pontos de entrada (Views, rotas, handlers, listeners), camada de apresentação/orquestração (Cubits, ViewModels, Controllers), domínio (Entities, Use Cases, regras puras), dados (Repositories, DataSources, clientes HTTP, queries), serviços auxiliares (Storage, Auth, Analytics, interceptors), configuração (DI, rotas declaradas) e testes existentes que cobrem o fluxo.
+Cubra: pontos de entrada (Views, rotas, handlers, listeners), camada de apresentação/orquestração (Cubits, ViewModels, Controllers), domínio (Entities, Use Cases, regras puras), dados (Repositories, DataSources, clientes HTTP, queries), serviços auxiliares (Storage, Auth, Analytics, interceptors), configuração (DI, rotas declaradas) e os testes existentes, por camada — incluindo testes visuais (golden) das telas do fluxo — e as camadas que ficaram sem teste.
 
 Respeite a nomenclatura real do código — não force o vocabulário de uma arquitetura que o projeto não adota.
 
@@ -56,6 +56,8 @@ git status --porcelain 2>/dev/null
 ### 4. Escrever o documento
 
 Leia `references/flow-template.md` e siga a estrutura obrigatória, preenchendo o frontmatter com a rastreabilidade coletada no passo 3.
+
+Se `docs/flow/project-structure.md` existir, atualize no mesmo trabalho a linha da feature no índice de Features (coluna **Flow** apontando para o arquivo, ou nova linha para feature ainda não listada) e a linha dela em **Cobertura por camada**. Não altere o resto do mapa.
 
 ### 5. Autorrevisar antes de salvar
 
@@ -85,4 +87,4 @@ Aplique as duas checagens de `references/flow-template.md`: a **checklist de aut
 
 Informe o caminho gerado, o status de verificação e um resumo curto (camadas atravessadas, arquivos mapeados, observações relevantes). Pergunte se quer detalhar algum passo ou gerar o flow de outra feature.
 
-Não modifique o código do projeto — esta skill é puramente documental.
+Não modifique o código do projeto — esta skill é puramente documental. Lacunas de teste viram informação no flow, não testes escritos por esta skill.

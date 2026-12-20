@@ -1,8 +1,8 @@
-# Templates dos documentos de inicialização
+# Template do mapa do projeto
 
-Estruturas obrigatórias de `docs/flow/project-structure.md` (sempre criado) e `docs/flow/flow-suggestions.md` (criado apenas quando o usuário recusa gerar os flows individuais agora).
+Estrutura obrigatória de `docs/flow/project-structure.md`: o mapa do que existe no projeto, o índice dos flows e a cobertura de testes por camada. Regras de comportamento (comandos a rodar, convenções, proibições) não entram aqui — são do `AGENTS.md` (contrato na seção 2.1 do guia).
 
-Regras de frontmatter valem para os dois: `source_commit` é o hash curto de `git rev-parse --short HEAD`, `source_state` é `clean`/`dirty` conforme `git status --porcelain`, e ambos viram `not-available` fora de um repositório Git. Em atualização, preserve o `generated_at` original e renove `verified_at`.
+Regras de frontmatter: `source_commit` é o hash curto de `git rev-parse --short HEAD`, `source_state` é `clean`/`dirty` conforme `git status --porcelain`, e ambos viram `not-available` fora de um repositório Git. Em atualização, preserve o `generated_at` original e renove `verified_at`.
 
 ---
 
@@ -45,9 +45,11 @@ Presentation → Domain ← Data
 
 ## Features
 
-| Feature | Caminho principal | Descrição resumida |
-|---------|------------------|-------------------|
-| [feature] | `caminho/feature/` | O que essa feature faz |
+Índice das features e dos seus flows. `—` na coluna Flow significa que a feature ainda não foi documentada: invoque a skill `flow` para ela.
+
+| Feature | Caminho principal | Descrição | Flow |
+|---------|------------------|-----------|------|
+| [feature] | `caminho/feature/` | Gatilho → camadas → resultado, em uma frase | [`feature.md`](feature.md) ou — |
 
 ## Camadas / Módulos Compartilhados
 
@@ -63,6 +65,22 @@ Presentation → Domain ← Data
 
 _(Inclua apenas o que existe no projeto, com o vocabulário real.)_
 
+## Testes
+
+| Tipo | Onde fica | Infraestrutura |
+|------|-----------|----------------|
+| [ex: Unidade, Widget, Visual/golden, Integração] | `test/...` | [helpers, fakes, configuração, CI que roda] |
+
+### Cobertura por camada
+
+Uma linha por feature, uma coluna por camada que o projeto tem (as do perfil de stack, se houver). `✅` = existe teste que exercita a camada; `❌` = a camada existe e não tem teste; `n/a` = a feature não tem essa camada.
+
+| Feature | [Camada 1] | [Camada 2] | [Camada N] |
+|---------|-----------|-----------|-----------|
+| [feature] | ✅ | ❌ | n/a |
+
+**Lacunas:** [lista curta das `❌` que mais pesam, em ordem de risco. Se não houver, escreva "Nenhuma lacuna por camada".]
+
 ## Dependências Externas Principais
 
 | Pacote | Versão | Uso no projeto |
@@ -74,36 +92,8 @@ _(Inclua apenas o que existe no projeto, com o vocabulário real.)_
 [Padrões não óbvios, TODOs, inconsistências, pontos de atenção. Se não houver, omita.]
 ```
 
----
+### Critérios do mapa
 
-## `flow-suggestions.md`
-
-Resumos concisos (1–2 frases) — é uma lista rápida de consulta, não documentação completa.
-
-```markdown
----
-generated_at: YYYY-MM-DD
-source_commit: abc1234
-source_state: clean
-verified_at: YYYY-MM-DD
-status: current
----
-
-# Sugestões de Flows a Documentar
-
-> Gerado em [data]. Invoque a skill `flow` para criar qualquer um destes flows.
-
-## Flows Sugeridos
-
-### [Nome da Feature]
-**Arquivo a criar:** `docs/flow/<nome-kebab-case>.md`
-**Resumo:** O que este flow documentaria — gatilho, camadas percorridas e resultado final.
-
----
-
-[repita para cada feature detectada]
-
-## Já documentados
-
-- `docs/flow/project-structure.md` — Estrutura geral do projeto
-```
+- **Inventário, não regra.** Se uma linha diz ao agente o que fazer ("sempre use X", "rode Y antes de Z"), ela pertence ao `AGENTS.md`.
+- **A coluna Flow é a verdade sobre o que está documentado.** Ao criar, renomear ou arquivar um flow, atualize o índice no mesmo trabalho.
+- **Cobertura por evidência.** `✅` só com arquivo de teste localizado; teste que só importa a classe sem exercitá-la não conta. Na dúvida, `❌` e explique em Observações.

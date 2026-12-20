@@ -54,7 +54,17 @@ _(Inclua apenas ramificações que existem de fato no código.)_
 | Dados | `caminho/arquivo.ext` | ... |
 | Serviços | `caminho/arquivo.ext` | ... |
 | Configuração | `caminho/arquivo.ext` | ... |
-| Testes | `caminho/arquivo.ext` | ... |
+
+## Testes
+
+Uma linha por camada que o fluxo atravessa, com o teste que a exercita. Camada sem teste fica com `—` e entra em Lacunas. Em telas, inclua os testes visuais (golden/snapshot) quando o projeto os usa ou o `AGENTS.md` os exige.
+
+| Camada | Teste | O que cobre |
+|--------|-------|-------------|
+| [Camada] | `caminho/x_test.ext` | Cenários exercitados (ex.: sucesso, erro de rede, lista vazia) |
+| [Camada] | — | — |
+
+**Lacunas:** [camadas ou cenários do Passo a Passo sem teste, em ordem de risco. Se não houver, escreva "Nenhuma lacuna nas camadas do fluxo".]
 
 ## Regras de Negócio Relevantes
 
@@ -81,6 +91,7 @@ Confronte o documento final com o código analisado antes de salvar:
 - Classes, funções e métodos citados foram encontrados nos arquivos indicados?
 - O Passo a Passo segue a ordem real de execução?
 - Caminhos alternativos e regras de negócio existem de fato no código?
+- Cada teste da seção Testes existe e exercita a camada indicada?
 - O documento usa o vocabulário real do projeto?
 - Não restaram placeholders ou afirmações sem evidência?
 - Em uma atualização, as seções customizadas anteriores foram preservadas?
@@ -95,6 +106,7 @@ A checklist acima garante que o documento está **certo**. Estes critérios gara
 - **O Resumo distingue este flow dos demais?** Ele é o que o agente lê para escolher por relevância semântica. "Gerencia o login do usuário" não discrimina nada; diga o que este fluxo faz que os vizinhos não fazem.
 - **Dá para depurar um problema do fluxo com o documento aberto e o código fechado?** Se for preciso ler os arquivos para entender o caminho, o Passo a Passo está raso demais.
 - **As regras listadas são regras de negócio de fato?** Guard clause, null check e early return são controle de fluxo, não regra. Regra é a decisão que alguém tomou sobre o produto.
+- **A seção Testes diz o que falta?** Quem vai mexer na feature precisa saber, sem rodar nada, qual camada está desprotegida. Uma tabela sem nenhum `—` e sem Lacunas é verdade rara — confira antes de afirmar.
 - **As Observações dizem algo que o código não diz sozinho?** Ponto frágil, divergência entre nome e comportamento, TODO relevante. Elogio à estrutura não é observação.
 
 ### Anti-padrões

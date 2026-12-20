@@ -15,7 +15,8 @@ Marketplace/plugin de duas skills em Markdown — `flow` e `flow-init` — para 
 - `plugins/brain-flows/skills/` — pasta distribuível empacotada no plugin
 - `.agents/skills/`, `.github/skills/` — espelhos por plataforma, idênticos a `.claude/skills/`
 - `<skill>/references/` — templates e guia carregados sob demanda
-- `flow-init/references/guide-project-instructions.md` — guia e blocos obrigatórios do `AGENTS.md` que o `flow-init` gera no projeto de destino
+- `flow-init/references/guide-project-instructions.md` — guia, contrato `AGENTS.md` × mapa e blocos obrigatórios do `AGENTS.md` que o `flow-init` gera no projeto de destino
+- `flow-init/references/stacks/` — perfis por stack (hoje `flutter.md`): o que coletar a mais, colunas de cobertura por camada e blocos extras do `AGENTS.md`. Novo stack = novo arquivo aqui e uma linha em "Perfis disponíveis" no `SKILL.md`
 - `plugins/brain-flows/.claude-plugin/plugin.json` e `.codex-plugin/plugin.json` — manifestos do plugin
 - `.claude-plugin/marketplace.json` e `.agents/plugins/marketplace.json` — manifestos do marketplace
 - `docs/flow/` — estrutura do projeto e flows individuais

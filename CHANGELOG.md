@@ -4,7 +4,21 @@ Todas as mudanças relevantes deste projeto serão registradas aqui.
 
 ## Não lançado
 
+### Adicionado
+
+- `flow-init`: perfis por stack em `references/stacks/`, lidos no Passo 1 quando o manifesto casa. Primeiro perfil, `flutter.md`: coleta toolchain (FVM), arquitetura, lints e infraestrutura de teste; define as camadas de teste (Model/DataSource, Repository, Domínio, Estado, View, Golden) usadas na cobertura do mapa; e anexa ao `AGENTS.md` o bloco "Testes por camada e golden", que torna golden obrigatório para toda tela nova ou alterada e manda o agente abrir os PNGs gerados para conferir layout, overflow, fonte 2x, tablet e modo escuro.
+- `flow-init`: Passo 1c mapeia testes por feature e camada; o mapa ganha a seção **Testes** com **Cobertura por camada** e **Lacunas**.
+- `flow`: seção **Testes** no template (teste por camada do fluxo e lacunas), com item na checklist e critério de utilidade. Ao criar um flow, atualiza a coluna Flow e a cobertura da feature em `project-structure.md`.
+- Guia do `AGENTS.md`: seção 2.1 com o contrato `AGENTS.md` (como trabalhar, carregado sempre) × `project-structure.md` (o que existe, lido sob demanda), anti-padrão "Inventário no `AGENTS.md`", seção 4.2 para blocos de perfil de stack e itens novos no checklist.
+
+### Removido (incompatível)
+
+- `docs/flow/flow-suggestions.md` e o Passo 4b do `flow-init`. A tabela de Features do mapa passa a ser o índice dos flows (coluna **Flow**, `—` para feature sem flow). Um `flow-suggestions.md` existente é absorvido no índice e removido com aviso.
+
 ### Alterado
+
+- Bloco "🧪 Teste funcional" do `AGENTS.md`: testes automatizados que renderizam UI sem subir o app (widget, componente, golden/snapshot) não contam como executar o projeto.
+- Bloco "📖 Documentação de Flows": `project-structure.md` é descrito como mapa e índice; mudança de feature, camada ou teste atualiza o índice e a cobertura.
 
 - `flow-init`, Passo 4a: a delegação deixa de ser um subagente por feature. Features independentes e grandes o bastante vão a subagentes em paralelo, e as pequenas ou que compartilham arquivos são documentadas diretamente. Eval 5 atualizado.
 - `flow-init`, guia de instruções: a seção 3 deixa de trazer um segundo template de `AGENTS.md` com cabeçalhos divergentes e aponta para o template enxuto da seção 4. Os exemplos passam a ser marcados como ilustrativos.

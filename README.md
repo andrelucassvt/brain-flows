@@ -20,13 +20,15 @@ In practice, it helps you:
 
 Use it once when you begin working on a project that does not yet have any flows.
 
-`flow-init` analyzes the repository's actual structure and creates `docs/flow/project-structure.md` with the stack, architecture, modules, features, and configurations it finds. It can also generate individual flows or a list of suggestions to document later. When subagents are available, it generates one feature flow per subagent in parallel; without them, it falls back to sequential generation.
+`flow-init` analyzes the repository's actual structure and creates `docs/flow/project-structure.md` — the project map: stack, architecture, modules, configuration, per-layer test coverage, and a features table that doubles as the index of flows (features without a flow are marked `—`). It can also generate the individual flows right away. When the stack has a profile in `flow-init/references/stacks/` (currently Flutter), it also maps the stack's test layers and adds its definition-of-done block to `AGENTS.md`. When subagents are available, it generates one feature flow per subagent in parallel; without them, it falls back to sequential generation.
 
 Finally, it writes `AGENTS.md` (and a `CLAUDE.md` containing `@AGENTS.md`) with a **flow documentation block** that tells the agent to:
 
 - read the `**Resumo:**` line of each file in `docs/flow/` before implementing or debugging, and open the relevant ones;
 - update the flow of any documented feature it changes, in the same piece of work;
 - invoke the `flow` skill to document a new feature that has no flow.
+
+`AGENTS.md` and `project-structure.md` never repeat each other. `AGENTS.md` says **how to work here** (commands, conventions, definition of done) and is loaded in every session; the map says **what exists here** (features, flows index, dependencies, test coverage) and is read on demand. `AGENTS.md` points to the map instead of copying it, so the two cannot drift apart.
 
 ```text
 Use flow-init to map this project.

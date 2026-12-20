@@ -112,6 +112,74 @@
           "description": "Lista o caminho e o status de cada flow produzido"
         }
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "Inicialize os flows deste projeto, mas não quero gerar os flows de cada feature agora.",
+      "expected_output": "docs/flow/project-structure.md com a tabela de Features servindo de índice (coluna Flow com — para as features sem flow), sem criar flow-suggestions.md; AGENTS.md gerado em seguida.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "index_marks_undocumented_features",
+          "description": "A tabela de Features lista todas as features detectadas com — na coluna Flow"
+        },
+        {
+          "id": "no_flow_suggestions_file",
+          "description": "Não cria docs/flow/flow-suggestions.md"
+        },
+        {
+          "id": "absorbs_legacy_suggestions",
+          "description": "Se flow-suggestions.md existia, suas features entram no índice e o arquivo é removido com aviso ao usuário"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Rode o flow-init neste app Flutter (pubspec.yaml com sdk: flutter, Cubit + GetIt, test/ com alguns testes de Cubit e nenhum golden).",
+      "expected_output": "Perfil Flutter aplicado: mapa com Cobertura por camada (Model/DataSource, Repository, Domínio, Estado, View, Golden) marcando ❌ nas telas sem golden e a infraestrutura de golden ausente em Observações; AGENTS.md com o bloco de testes por camada e golden; nenhum código ou teste criado.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "reads_flutter_profile",
+          "description": "Lê references/stacks/flutter.md ao detectar sdk: flutter no pubspec.yaml"
+        },
+        {
+          "id": "coverage_matrix_flutter_columns",
+          "description": "A Cobertura por camada usa as colunas do perfil Flutter e só marca ✅ com arquivo de teste localizado"
+        },
+        {
+          "id": "golden_gaps_reported",
+          "description": "Telas sem golden aparecem em Lacunas e a infraestrutura de golden faltante em Observações"
+        },
+        {
+          "id": "agents_md_testing_block",
+          "description": "AGENTS.md inclui o bloco 'Testes por camada e golden' antes do bloco de flows"
+        },
+        {
+          "id": "no_code_changes",
+          "description": "Não cria testes, helpers nem altera código; apenas oferece corrigir as lacunas"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Gere o AGENTS.md e o mapa do projeto; o projeto tem 15 features e 40 dependências.",
+      "expected_output": "AGENTS.md sem lista de features, tabela de dependências ou matriz de testes, com a seção Estrutura curta apontando para docs/flow/project-structure.md, onde esse inventário fica.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "no_inventory_in_agents_md",
+          "description": "AGENTS.md não lista as features, as dependências nem a cobertura de testes"
+        },
+        {
+          "id": "agents_md_points_to_map",
+          "description": "A seção Estrutura do AGENTS.md termina apontando para docs/flow/project-structure.md"
+        },
+        {
+          "id": "map_holds_inventory",
+          "description": "project-structure.md contém features, dependências e cobertura por camada"
+        }
+      ]
     }
   ]
 }
