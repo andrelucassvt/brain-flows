@@ -70,6 +70,23 @@ docs/
 |---|---|
 | Map the entire project for the first time and set up `AGENTS.md` | `flow-init` |
 | Understand or document a single feature | `flow` |
+| Split a large job across models (Claude Code only) | `orquestrador` |
+
+## Model orchestration with `orquestrador`
+
+Claude Code only. With the session on Opus (`/model opus`), Opus plans, decides, and integrates; subagents read volume and execute closed pieces. The skill first decides whether delegating is worth it, and does small or dependent work directly.
+
+| Subagent | Model | Role |
+|---|---|---|
+| `orq-leitor` | Haiku | Search, read logs, run tests, and report; does not edit |
+| `orq-implementador` | Sonnet | Implement a piece with a closed spec and a verification command |
+| `orq-especialista` | Opus | Hard, isolated problem or independent review |
+
+A hook blocks Fable and stops another model from taking command once the skill is active. The session-model check requires Claude Code 2.1.345 or later. Sources, decisions, and limits are in [the study](docs/estudo-orquestrador-modelos.md) (Portuguese).
+
+```text
+/brain-flows:orquestrador <work to orchestrate>
+```
 
 ## Installation in Claude Code
 
@@ -79,7 +96,7 @@ docs/
 /reload-plugins
 ```
 
-Invoke the skills with `/brain-flows:flow-init` or `/brain-flows:flow`.
+Invoke the skills with `/brain-flows:flow-init`, `/brain-flows:flow`, or `/brain-flows:orquestrador`.
 
 ## Installation in Codex
 
@@ -99,7 +116,7 @@ Version 3.0.0 removes the `brainstorming`, `writing-plan`, and `executing-plan` 
 
 ## Development and packaging
 
-The default source repository is `https://github.com/andrelucassvt/brain-flows`, on the `main` branch. Synchronization reads the skills from `plugins/brain-flows/skills/` and copies only the two Brain Flows skills to `.claude/skills/` and `.agents/skills/`; `package-brain.sh` also updates `.github/skills/`.
+The default source repository is `https://github.com/andrelucassvt/brain-flows`, on the `main` branch. Synchronization reads the skills from `plugins/brain-flows/skills/` and copies only the three Brain Flows skills to `.claude/skills/` and `.agents/skills/`, and the `orq-*` subagents from `plugins/brain-flows/agents/` to `.claude/agents/`, leaving the project's own subagents untouched; `package-brain.sh` also updates `.github/skills/`.
 
 ```bash
 ./sync-brain.sh
@@ -108,10 +125,10 @@ The default source repository is `https://github.com/andrelucassvt/brain-flows`,
 To use a different source or branch without editing the script:
 
 ```bash
-SOURCE_REPO=https://github.com/organization/repository.git SOURCE_BRANCH=develop SOURCE_SKILLS_PATH=plugins/brain-flows/skills ./sync-brain.sh
+SOURCE_REPO=https://github.com/organization/repository.git SOURCE_BRANCH=develop SOURCE_SKILLS_PATH=plugins/brain-flows/skills SOURCE_AGENTS_PATH=plugins/brain-flows/agents ./sync-brain.sh
 ```
 
-To recreate `plugins/brain-flows/skills/` from `.claude/skills/`, run:
+To recreate `plugins/brain-flows/skills/` and `plugins/brain-flows/agents/` from `.claude/`, run:
 
 ```bash
 ./package-brain.sh
