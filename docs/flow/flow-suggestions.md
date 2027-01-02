@@ -27,7 +27,7 @@ status: current
 
 ### Script `package-brain.sh`
 **Arquivo a criar:** `docs/flow/package-brain.md`
-**Resumo:** Documenta a distribuição das duas skills de `.claude/skills/` para `.agents/skills/`, `.github/skills/` e `plugins/brain-flows/skills/` via staging e `rsync --delete`, com conferência de versão única — contrapartida do fluxo já documentado em `sync-brain.md`.
+**Resumo:** Documenta a distribuição das duas skills de `.claude/skills/` para `.agents/skills/` e `plugins/brain-flows/skills/` via staging e `rsync --delete`, com conferência de versão única — contrapartida do fluxo já documentado em `sync-brain.md`.
 
 ## Já documentados
 

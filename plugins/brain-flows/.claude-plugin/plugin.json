@@ -1,6 +1,6 @@
 {
   "name": "brain-flows",
-  "description": "Documentação de flows de features e do mapa do projeto, referenciada no AGENTS.md para orientar agentes.",
+  "description": "Documentação de flows de features e do mapa do projeto, referenciada no AGENTS.md para orientar agentes, e orquestração de trabalho entre modelos.",
   "version": "3.0.0",
   "author": {
     "name": "André Salvador"

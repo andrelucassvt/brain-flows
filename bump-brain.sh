@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Atualiza a versão das duas skills e dos dois manifestos de plugin.
+# Atualiza a versão das três skills e dos dois manifestos de plugin.
 #   ./bump-brain.sh 3.0.0
 #
-# A versão vive em quatro lugares: `metadata.version` nos dois `SKILL.md`
+# A versão vive em cinco lugares: `metadata.version` nos três `SKILL.md`
 # e `version` nos dois `plugin.json` (Claude e Codex). Editar à mão um
 # deles e esquecer outro é o erro que este script elimina.
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BRAIN_SKILLS=(flow flow-init)
+BRAIN_SKILLS=(flow flow-init orquestrador)
 PLUGIN_JSONS=(
   "$SCRIPT_DIR/plugins/brain-flows/.claude-plugin/plugin.json"
   "$SCRIPT_DIR/plugins/brain-flows/.codex-plugin/plugin.json"
@@ -47,7 +47,7 @@ for plugin_json in "${PLUGIN_JSONS[@]}"; do
   echo "  ✅ ${plugin_json#"$SCRIPT_DIR/"} → $VERSION"
 done
 
-echo "🔍 Conferindo divergência nos quatro lugares..."
+echo "🔍 Conferindo divergência nos cinco lugares..."
 DIVERGENT="$({ grep -h -o 'version: "[0-9.]*"' "$SCRIPT_DIR"/.claude/skills/*/SKILL.md; grep -h -o '"version": "[0-9.]*"' "${PLUGIN_JSONS[@]}"; } | grep -o '[0-9][0-9.]*' | sort -u)"
 if [ "$(printf '%s\n' "$DIVERGENT" | wc -l)" -ne 1 ]; then
   echo "Versões divergentes após o bump:" >&2
@@ -55,4 +55,4 @@ if [ "$(printf '%s\n' "$DIVERGENT" | wc -l)" -ne 1 ]; then
   exit 1
 fi
 
-echo "🔖 Versão única: $VERSION (2 skills + 2 manifestos). Rode ./package-brain.sh para propagar."
+echo "🔖 Versão única: $VERSION (3 skills + 2 manifestos). Rode ./package-brain.sh para propagar."

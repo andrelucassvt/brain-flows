@@ -1,6 +1,6 @@
 # Brain Flows
 
-Marketplace/plugin de duas skills em Markdown — `flow` e `flow-init` — para documentar flows de features e orientar agentes por meio do `AGENTS.md`, distribuído para Claude Code e Codex. Não é um app — não há código de aplicação para executar.
+Marketplace/plugin de três skills em Markdown — `flow` e `flow-init`, para documentar flows de features e orientar agentes por meio do `AGENTS.md`, e `orquestrador`, para dividir trabalho entre modelos no Claude Code —, distribuído para Claude Code e Codex. Não é um app — não há código de aplicação para executar.
 
 ## Stack
 
@@ -12,8 +12,9 @@ Marketplace/plugin de duas skills em Markdown — `flow` e `flow-init` — para 
 ## Estrutura
 
 - `.claude/skills/` — fonte de edição das skills
+- `.claude/agents/` — fonte dos subagentes `orq-*` da skill `orquestrador`; cópia distribuível em `plugins/brain-flows/agents/`
 - `plugins/brain-flows/skills/` — pasta distribuível empacotada no plugin
-- `.agents/skills/`, `.github/skills/` — espelhos por plataforma, idênticos a `.claude/skills/`
+- `.agents/skills/` — espelho para Codex/Agents, idêntico a `.claude/skills/`
 - `<skill>/references/` — templates e guia carregados sob demanda
 - `flow-init/references/guide-project-instructions.md` — guia, contrato `AGENTS.md` × mapa e blocos obrigatórios do `AGENTS.md` que o `flow-init` gera no projeto de destino
 - `flow-init/references/stacks/` — perfis por stack (hoje `flutter.md`): o que coletar a mais, colunas de cobertura por camada e blocos extras do `AGENTS.md`. Novo stack = novo arquivo aqui e uma linha em "Perfis disponíveis" no `SKILL.md`
@@ -28,20 +29,20 @@ O consumo dos flows não depende de skill. O `flow-init` anexa ao `AGENTS.md` do
 
 ## Comandos
 
-- `./sync-brain.sh` — baixa as skills do repositório-fonte e as instala em `.claude/skills/` e `.agents/skills/` (não toca em `.github/skills/`); também remove do consumidor as skills e agentes descontinuados (`LEGACY_SKILLS`, `LEGACY_AGENT_FILES`)
-- `./package-brain.sh` — distribui `.claude/skills/` para `.agents/skills/`, `.github/skills/` e `plugins/brain-flows/skills/`. É o único caminho que atualiza `.github/skills/`
-- `./bump-brain.sh <versão>` — atualiza a versão nos dois `SKILL.md` e nos dois `plugin.json`, com conferência de divergência; `package-brain.sh` aborta se divergirem
+- `./sync-brain.sh` — baixa as skills do repositório-fonte e as instala em `.claude/skills/` e `.agents/skills/`, e os subagentes `orq-*` em `.claude/agents/`; também remove do consumidor as skills e agentes descontinuados (`LEGACY_SKILLS`, `LEGACY_AGENT_FILES`)
+- `./package-brain.sh` — distribui `.claude/skills/` para `.agents/skills/` e `plugins/brain-flows/skills/`, e `.claude/agents/orq-*` para `plugins/brain-flows/agents/`
+- `./bump-brain.sh <versão>` — atualiza a versão nos três `SKILL.md` e nos dois `plugin.json`, com conferência de divergência; `package-brain.sh` aborta se divergirem
 - `claude plugin validate .` e `claude plugin validate ./plugins/brain-flows` — validam no Claude Code
 - `codex plugin marketplace add "$PWD"` — valida no Codex
 
 ## Convenções
 
-- As skills são fixas: `flow` e `flow-init`. Adicionar/remover exige atualizar `BRAIN_SKILLS` nos três scripts; uma skill removida entra em `LEGACY_SKILLS` do `sync-brain.sh`.
+- As skills são fixas: `flow`, `flow-init` e `orquestrador`. Adicionar/remover exige atualizar `BRAIN_SKILLS` nos três scripts (e `BRAIN_AGENTS` em `sync-brain.sh` e `package-brain.sh`, para subagentes); uma skill removida entra em `LEGACY_SKILLS` do `sync-brain.sh`.
 - Edite as skills em `.claude/skills/<skill>/` e depois rode `./package-brain.sh`; nunca edite só um dos espelhos.
 - `SKILL.md` guarda o fluxo de decisão e uma tabela de "quando ler cada referência"; template obrigatório ou guia longo vai para `references/` e é lido só no passo que precisa dele. Uma regra tem um único lugar canônico — não repita a mesma instrução no `SKILL.md` e na referência.
 - Forma da instrução segue o tipo de falha: regra conhecida que se pula sob pressão → proibição + tabela de racionalização + sinais vermelhos; saída com formato errado → recipe positiva (o que a saída **é**, partes em ordem), nunca lista de proibições; elemento omitido → campo obrigatório no template; comportamento condicional → condicional sobre predicado observável. Cláusula de nuance ("não X, a menos que…") degrada a recipe — exceção real vira condicional própria. Empate vai para o texto mais curto.
 - Corte de bytes precisa de destino: conteúdo que rebate uma racionalização, ao ser cortado, vira linha de rubrica ou de tabela — nunca exclusão pura. Antes de cortar proibição de composição, micro-testar: 5 amostras com e sem a frase, contra um pedido pequeno, lendo cada saída à mão.
-- Versão via `./bump-brain.sh <versão>` — nunca edite os quatro campos à mão.
+- Versão via `./bump-brain.sh <versão>` — nunca edite os cinco campos à mão.
 - Registre mudanças relevantes em `CHANGELOG.md`.
 - Idioma da documentação e das skills: Português (Brasil).
 
@@ -54,9 +55,9 @@ O consumo dos flows não depende de skill. O `flow-init` anexa ao `AGENTS.md` do
 
 ## Não fazer
 
-- Não edite apenas um dos diretórios de skills (`.claude`/`.agents`/`.github`/`plugins`) — eles devem ficar idênticos.
+- Não edite apenas um dos diretórios de skills (`.claude`/`.agents`/`plugins`) — eles devem ficar idênticos.
 - Não altere versões nos manifestos sem também atualizar o `CHANGELOG.md`.
-- Não introduza sintaxe exclusiva de plataforma nas instruções compartilhadas das skills nem nos blocos que o `flow-init` grava no `AGENTS.md`.
+- Não introduza sintaxe exclusiva de plataforma nas instruções compartilhadas das skills nem nos blocos que o `flow-init` grava no `AGENTS.md`. A exceção é `orquestrador`, que só se aplica ao Claude Code e diz isso no próprio texto.
 
 ## 📖 Documentação de Flows
 

@@ -6,6 +6,8 @@ Todas as mudanças relevantes deste projeto serão registradas aqui.
 
 ### Adicionado
 
+- Skill `orquestrador` (só Claude Code): a sessão principal em Opus planeja, decide e integra, e delega aos subagentes `orq-leitor` (Haiku), `orq-implementador` (Sonnet) e `orq-especialista` (Opus). Um hook da skill bloqueia Fable e impede delegar aos `orq-*` de uma sessão em Sonnet ou Haiku. Estudo em `docs/estudo-orquestrador-modelos.md`.
+- Distribuição de subagentes: `package-brain.sh` copia `.claude/agents/orq-*` para `plugins/brain-flows/agents/`, e `sync-brain.sh` os instala em `.claude/agents/` sem tocar nos subagentes próprios do projeto. Nova variável `SOURCE_AGENTS_PATH`.
 - `flow-init`: perfis por stack em `references/stacks/`, lidos no Passo 1 quando o manifesto casa. Primeiro perfil, `flutter.md`: coleta toolchain (FVM), arquitetura, lints e infraestrutura de teste; define as camadas de teste (Model/DataSource, Repository, Domínio, Estado, View, Golden) usadas na cobertura do mapa; e anexa ao `AGENTS.md` o bloco "Testes por camada e golden", que torna golden obrigatório para toda tela nova ou alterada e manda o agente abrir os PNGs gerados para conferir layout, overflow, fonte 2x, tablet e modo escuro.
 - `flow-init`: Passo 1c mapeia testes por feature e camada; o mapa ganha a seção **Testes** com **Cobertura por camada** e **Lacunas**.
 - `flow`: seção **Testes** no template (teste por camada do fluxo e lacunas), com item na checklist e critério de utilidade. Ao criar um flow, atualiza a coluna Flow e a cobertura da feature em `project-structure.md`.
@@ -13,6 +15,7 @@ Todas as mudanças relevantes deste projeto serão registradas aqui.
 
 ### Removido (incompatível)
 
+- Espelho `.github/skills/` e a etapa de `package-brain.sh` que o mantinha. As skills ficam em `.claude/skills/`, `.agents/skills/` e na pasta do plugin.
 - `docs/flow/flow-suggestions.md` e o Passo 4b do `flow-init`. A tabela de Features do mapa passa a ser o índice dos flows (coluna **Flow**, `—` para feature sem flow). Um `flow-suggestions.md` existente é absorvido no índice e removido com aviso.
 
 ### Alterado
