@@ -116,7 +116,7 @@ Version 3.0.0 removes the `brainstorming`, `writing-plan`, and `executing-plan` 
 
 ## Development and packaging
 
-The default source repository is `https://github.com/andrelucassvt/brain-flows`, on the `main` branch. Synchronization reads the skills from `plugins/brain-flows/skills/` and copies only the three Brain Flows skills to `.claude/skills/` and `.agents/skills/`, and the `orq-*` subagents from `plugins/brain-flows/agents/` to `.claude/agents/`, leaving the project's own subagents untouched; `package-brain.sh` also updates `.github/skills/`.
+The default source repository is `https://github.com/andrelucassvt/brain-flows`, on the `main` branch. Synchronization reads the skills from `plugins/brain-flows/skills/` and copies only the three Brain Flows skills to `.claude/skills/` and `.agents/skills/`, and the `orq-*` subagents from `plugins/brain-flows/agents/` to `.claude/agents/`, leaving the project's own subagents untouched.
 
 ```bash
 ./sync-brain.sh

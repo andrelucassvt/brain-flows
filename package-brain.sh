@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
-# Distribui as três skills locais de .claude/skills/ para os espelhos por
-# plataforma e para o diretório distribuível do plugin, e os subagentes de
+# Distribui as três skills locais de .claude/skills/ para o espelho
+# .agents/skills/ e para o diretório distribuível do plugin, e os subagentes de
 # .claude/agents/ para plugins/brain-flows/agents/.
 #
-# .claude/skills/ é a fonte de verdade da edição local; sync-brain.sh só
-# atualiza .claude/ e .agents/ a partir do repositório remoto, então .github/
-# depende deste script para não ficar defasado.
+# .claude/skills/ é a fonte de verdade da edição local.
 
 set -euo pipefail
 
@@ -15,7 +13,6 @@ BRAIN_SKILLS=(flow flow-init orquestrador)
 BRAIN_AGENTS=(orq-leitor orq-implementador orq-especialista)
 TARGET_SKILLS_DIRS=(
   "$SCRIPT_DIR/.agents/skills"
-  "$SCRIPT_DIR/.github/skills"
   "$SCRIPT_DIR/plugins/brain-flows/skills"
 )
 TARGET_AGENTS_DIR="$SCRIPT_DIR/plugins/brain-flows/agents"

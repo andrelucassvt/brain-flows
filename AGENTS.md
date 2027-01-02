@@ -14,7 +14,7 @@ Marketplace/plugin de três skills em Markdown — `flow` e `flow-init`, para do
 - `.claude/skills/` — fonte de edição das skills
 - `.claude/agents/` — fonte dos subagentes `orq-*` da skill `orquestrador`; cópia distribuível em `plugins/brain-flows/agents/`
 - `plugins/brain-flows/skills/` — pasta distribuível empacotada no plugin
-- `.agents/skills/`, `.github/skills/` — espelhos por plataforma, idênticos a `.claude/skills/`
+- `.agents/skills/` — espelho para Codex/Agents, idêntico a `.claude/skills/`
 - `<skill>/references/` — templates e guia carregados sob demanda
 - `flow-init/references/guide-project-instructions.md` — guia, contrato `AGENTS.md` × mapa e blocos obrigatórios do `AGENTS.md` que o `flow-init` gera no projeto de destino
 - `flow-init/references/stacks/` — perfis por stack (hoje `flutter.md`): o que coletar a mais, colunas de cobertura por camada e blocos extras do `AGENTS.md`. Novo stack = novo arquivo aqui e uma linha em "Perfis disponíveis" no `SKILL.md`
@@ -29,8 +29,8 @@ O consumo dos flows não depende de skill. O `flow-init` anexa ao `AGENTS.md` do
 
 ## Comandos
 
-- `./sync-brain.sh` — baixa as skills do repositório-fonte e as instala em `.claude/skills/` e `.agents/skills/`, e os subagentes `orq-*` em `.claude/agents/` (não toca em `.github/skills/`); também remove do consumidor as skills e agentes descontinuados (`LEGACY_SKILLS`, `LEGACY_AGENT_FILES`)
-- `./package-brain.sh` — distribui `.claude/skills/` para `.agents/skills/`, `.github/skills/` e `plugins/brain-flows/skills/`, e `.claude/agents/orq-*` para `plugins/brain-flows/agents/`. É o único caminho que atualiza `.github/skills/`
+- `./sync-brain.sh` — baixa as skills do repositório-fonte e as instala em `.claude/skills/` e `.agents/skills/`, e os subagentes `orq-*` em `.claude/agents/`; também remove do consumidor as skills e agentes descontinuados (`LEGACY_SKILLS`, `LEGACY_AGENT_FILES`)
+- `./package-brain.sh` — distribui `.claude/skills/` para `.agents/skills/` e `plugins/brain-flows/skills/`, e `.claude/agents/orq-*` para `plugins/brain-flows/agents/`
 - `./bump-brain.sh <versão>` — atualiza a versão nos três `SKILL.md` e nos dois `plugin.json`, com conferência de divergência; `package-brain.sh` aborta se divergirem
 - `claude plugin validate .` e `claude plugin validate ./plugins/brain-flows` — validam no Claude Code
 - `codex plugin marketplace add "$PWD"` — valida no Codex
@@ -55,7 +55,7 @@ O consumo dos flows não depende de skill. O `flow-init` anexa ao `AGENTS.md` do
 
 ## Não fazer
 
-- Não edite apenas um dos diretórios de skills (`.claude`/`.agents`/`.github`/`plugins`) — eles devem ficar idênticos.
+- Não edite apenas um dos diretórios de skills (`.claude`/`.agents`/`plugins`) — eles devem ficar idênticos.
 - Não altere versões nos manifestos sem também atualizar o `CHANGELOG.md`.
 - Não introduza sintaxe exclusiva de plataforma nas instruções compartilhadas das skills nem nos blocos que o `flow-init` grava no `AGENTS.md`. A exceção é `orquestrador`, que só se aplica ao Claude Code e diz isso no próprio texto.
 

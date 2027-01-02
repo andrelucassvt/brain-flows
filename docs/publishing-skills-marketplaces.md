@@ -7,7 +7,7 @@ Este documento descreve como empacotar e distribuir as duas skills sincronizadas
 - `flow`
 - `flow-init`
 
-O arquivo `docs/flow/sync-brain.md` documenta a sincronização, mas não é o conteúdo que deve ser publicado. A fonte editável continua sendo `.claude/skills/<skill>/`. Os diretórios `.github/skills/` e `.agents/skills/` são espelhos e não devem ser editados diretamente.
+O arquivo `docs/flow/sync-brain.md` documenta a sincronização, mas não é o conteúdo que deve ser publicado. A fonte editável continua sendo `.claude/skills/<skill>/`. O diretório `.agents/skills/` é um espelho e não deve ser editado diretamente.
 
 ## Estratégia recomendada
 

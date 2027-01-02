@@ -15,6 +15,7 @@ Todas as mudanças relevantes deste projeto serão registradas aqui.
 
 ### Removido (incompatível)
 
+- Espelho `.github/skills/` e a etapa de `package-brain.sh` que o mantinha. As skills ficam em `.claude/skills/`, `.agents/skills/` e na pasta do plugin.
 - `docs/flow/flow-suggestions.md` e o Passo 4b do `flow-init`. A tabela de Features do mapa passa a ser o índice dos flows (coluna **Flow**, `—` para feature sem flow). Um `flow-suggestions.md` existente é absorvido no índice e removido com aviso.
 
 ### Alterado

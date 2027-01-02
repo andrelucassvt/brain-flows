@@ -23,7 +23,7 @@ status: current
 
 ## Arquitetura
 
-O projeto tem uma única fonte de edição em `.claude/skills/` e três destinos espelhados (`.agents/skills/`, `.github/skills/` e a pasta distribuível `plugins/brain-flows/skills/`). O `package-brain.sh` reconstrói os três a partir de `.claude/skills/`; o `sync-brain.sh` faz o caminho inverso, do repositório-fonte para `.claude/skills/` e `.agents/skills/` do projeto consumidor.
+O projeto tem uma única fonte de edição em `.claude/skills/` e dois destinos espelhados (`.agents/skills/` e a pasta distribuível `plugins/brain-flows/skills/`). O `package-brain.sh` reconstrói os dois a partir de `.claude/skills/`; o `sync-brain.sh` faz o caminho inverso, do repositório-fonte para `.claude/skills/` e `.agents/skills/` do projeto consumidor.
 
 As skills `flow` e `flow-init` produzem a documentação em `docs/flow/`. O consumo dessa documentação não depende de skill: o `flow-init` grava no `AGENTS.md` do projeto de destino um bloco obrigatório que manda o agente ler os `**Resumo:**` dos flows antes de cada tarefa, atualizar o flow da feature alterada e invocar `flow` para features sem flow (`guide-project-instructions.md`, seção 4.1).
 
@@ -37,7 +37,7 @@ Consumo (qualquer tarefa no projeto de destino):
 AGENTS.md ─> ler Resumos ─> abrir flows relevantes ─> implementar ─> atualizar flow afetado
 
 Distribuição:
-.claude/skills/ ──package-brain.sh──> .agents/skills/ + .github/skills/ + plugins/brain-flows/skills/
+.claude/skills/ ──package-brain.sh──> .agents/skills/ + plugins/brain-flows/skills/
 .claude/agents/ ──package-brain.sh──> plugins/brain-flows/agents/
 repositório-fonte ──sync-brain.sh──> .claude/skills/ + .agents/skills/ + .claude/agents/
 ```
@@ -57,7 +57,7 @@ Neste projeto, cada "feature" é uma skill ou um script de distribuição.
 | Skill `flow` | `.claude/skills/flow/` | Mapeia uma feature de ponta a ponta, delegando a varredura a subagente somente-leitura só em fluxos grandes, e gera `docs/flow/<nome>.md` |
 | Skill `orquestrador` | `.claude/skills/orquestrador/`, `.claude/agents/orq-*.md` | Mantém Opus no comando e delega a subagentes em Haiku, Sonnet ou Opus; inclui a trava `scripts/guarda-modelo.sh`. Só Claude Code. Base em `docs/estudo-orquestrador-modelos.md` |
 | Sincronização | `sync-brain.sh` | Baixa as skills para dois destinos e os subagentes para `.claude/agents/`, e remove skills/agentes legados (ver `docs/flow/sync-brain.md`) |
-| Empacotamento | `package-brain.sh` | Distribui `.claude/skills/` para os três destinos e os subagentes para o plugin, e confere versão única |
+| Empacotamento | `package-brain.sh` | Distribui `.claude/skills/` para os dois destinos e os subagentes para o plugin, e confere versão única |
 | Versionamento | `bump-brain.sh` | Atualiza a versão nos três `SKILL.md` e nos dois `plugin.json` |
 
 ## Camadas / Módulos Compartilhados
@@ -66,7 +66,7 @@ Neste projeto, cada "feature" é uma skill ou um script de distribuição.
 |------|---------|-----------------|
 | Skills distribuíveis | `plugins/brain-flows/skills/` | Pasta empacotada no plugin |
 | Subagentes distribuíveis | `plugins/brain-flows/agents/` | Cópia de `.claude/agents/orq-*`, só Claude Code |
-| Espelhos por plataforma | `.claude/skills/`, `.agents/skills/`, `.github/skills/` | Cópias idênticas mantidas via `rsync --delete` |
+| Espelhos por plataforma | `.claude/skills/`, `.agents/skills/` | Cópias idênticas mantidas via `rsync --delete` |
 | Referências das skills | `<skill>/references/` | Templates e guia de `AGENTS.md`, lidos sob demanda |
 | Documentação de processo | `docs/flow/` | Estrutura do projeto e flows individuais |
 | Evals | `submission/evals.json` e `<skill>/evals/evals.json` | Testes positivos/negativos de acionamento e comportamento |

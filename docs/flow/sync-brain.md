@@ -20,7 +20,7 @@ O repositório consumidor executa `./sync-brain.sh`. O script clona `SOURCE_REPO
 2. **Clonar** — cria `TMP_DIR` com `mktemp -d`, registra `cleanup` no trap de saída e executa `git clone --depth 1 --branch`.
 3. **Auto-atualizar** — compara a cópia local com a clonada; se diferirem, substitui a local e chama `exec` para reiniciar com os mesmos argumentos.
 4. **Preparar skills** — exige `SKILL.md` para cada nome em `BRAIN_SKILLS` e copia a origem para staging com `rsync -a --delete`. Exige também o arquivo de cada nome em `BRAIN_AGENTS`.
-5. **Instalar skills** — espelha a staging para `.claude/skills/<skill>/` e `.agents/skills/<skill>/`. `.github/skills/` pertence ao fluxo de `package-brain.sh`.
+5. **Instalar skills** — espelha a staging para `.claude/skills/<skill>/` e `.agents/skills/<skill>/`.
 6. **Instalar subagentes** — copia cada `orq-*.md` para `.claude/agents/`, arquivo a arquivo.
 7. **Remover legado** — apaga `.claude/skills/<skill>/` e `.agents/skills/<skill>/` para cada nome em `LEGACY_SKILLS` e cada arquivo de `LEGACY_AGENT_FILES` (agentes em `.claude/agents/`, `.opencode/agents/` e `.codex/agents/`).
 8. **Migrar diretórios** — `migrate_root_dir_to_docs` move `plan/` e `flow/` da raiz para `docs/` com `rsync -a` e remove o diretório antigo.
